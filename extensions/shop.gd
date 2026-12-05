@@ -1,4 +1,4 @@
-extends "res://ui/menus/shop/base_shop.gd"
+extends "res://ui/menus/shop/shop.gd"
 
 const YZTATO_BASE_SHOP_SERVICE = preload("res://mods-unpacked/Yoko-YzTato/extensions/services/shop_service.gd")
 

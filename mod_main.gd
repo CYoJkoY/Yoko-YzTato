@@ -70,7 +70,8 @@ func install_script_extensions() -> void:
         "upgrades_ui.gd",
         # EFFECTS: extra_upgrade
 
-        "base_shop.gd",
+        "shop.gd",
+        "coop_shop.gd",
         # EFFECTS: random_curse_on_reroll
 
         "melee_weapon.gd",
