@@ -18,6 +18,6 @@ text_key = "EFFECT_YZTATO_FLYING_SWORD_QI"
 value = 20
 custom_key = ""
 storage_method = 0
-effect_sign = 1
+effect_sign = 0
 custom_args = [ SubResource( 1 ) ]
 mode_type = 0

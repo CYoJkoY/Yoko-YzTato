@@ -58,6 +58,8 @@ Runtime extensions remain organized around the system that owns the behavior.
 
 `mod_main.gd` is the runtime entry point.
 
+Kill-based stat gains and weapon upgrades, pickup-count stat gains, and flying-sword thresholds are positive effects. Their `value` is temporarily treated as negative only while cursing, so the threshold decreases; the resulting effect remains positive and cannot be removed as a mutation penalty. `extensions/dlc_1_data.gd` owns the sign rules in independent `id`, `key_hash`, and `custom_key_hash` dictionaries. The first matching entry wins in that order. Kill-based stat gains also retain their separate cursed `scaling_percent` adjustment.
+
 All YzTato characters declare `required_item_set = "Yoko-YzTato"`, so the game applies its standard disabled-set checks to character selection. Items and weapons use the same registered set for starting-equipment availability and shop pools. Re-enabling the set preserves unlock progress.
 
 ## <img src="assets/readme/icons/installation.svg" width="20" height="20" alt=""> Installation

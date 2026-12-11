@@ -1,6 +1,29 @@
 extends "res://dlcs/dlc_1/dlc_1_data.gd"
 
-# ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
+const YZTATO_EFFECT_SIGN_RULES: Dictionary = {
+    "id": {
+        "yztato_gain_stat_when_killed_single_scaling": {
+            "before_curse": Sign.NEGATIVE,
+            "after_curse": Sign.POSITIVE
+        },
+        "yztato_upgrade_when_killed_enemies": {
+            "before_curse": Sign.NEGATIVE,
+            "after_curse": Sign.POSITIVE
+        },
+        "yztato_special_picked_up_change_stat": {
+            "before_curse": Sign.NEGATIVE,
+            "after_curse": Sign.POSITIVE
+        },
+        "yztato_flying_sword": {
+            "before_curse": Sign.NEGATIVE,
+            "after_curse": Sign.POSITIVE
+        }
+    },
+    "key_hash": {},
+    "custom_key_hash": {}
+}
+
+# ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
 func curse_item(
     item_data: ItemParentData,
     player_index: int,
@@ -8,8 +31,14 @@ func curse_item(
     min_modifier: float = 0.0
 ) -> ItemParentData:
     var can_be_cursed: bool = ItemService.can_item_be_cursed(item_data)
+    var item_data_to_curse: ItemParentData = item_data
+
+    if can_be_cursed and has_effect_yztato(item_data.effects):
+        item_data_to_curse = item_data.duplicate()
+        item_data_to_curse.effects = _yztato_set_effect_sign(item_data.effects, "before_curse")
+
     var cursed_item_data: ItemParentData =.curse_item(
-        item_data,
+        item_data_to_curse,
         player_index,
         turn_randomization_off,
         min_modifier
@@ -17,9 +46,25 @@ func curse_item(
     if not can_be_cursed:
         return cursed_item_data
 
+    cursed_item_data.effects = _yztato_set_effect_sign(cursed_item_data.effects, "after_curse")
+
     return _yztato_curse_item(cursed_item_data, player_index, turn_randomization_off, min_modifier)
 
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
+func _yztato_set_effect_sign(effects: Array, stage: String) -> Array:
+    var new_effects: Array = []
+    for effect in effects:
+        var effect_sign: int = get_effect_sign_yztato(effect, stage, effect.effect_sign)
+        if effect_sign == effect.effect_sign:
+            new_effects.append(effect)
+            continue
+
+        var new_effect: Effect = effect.duplicate()
+        new_effect.effect_sign = effect_sign
+        new_effects.append(new_effect)
+
+    return new_effects
+
 func _yztato_curse_item(
     cursed_item_data: ItemParentData,
     _player_index: int,
@@ -206,7 +251,7 @@ func _yztato_curse_item(
     new_item_data.effects = new_effects
     return new_item_data
 
-# ══════════════════════════════════════════ Method ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Methods ══════════════════════════════════════════ #
 func has_effect_yztato(effects: Array) -> bool:
     for effect in effects:
         if is_effect_yztato(effect):
@@ -219,3 +264,21 @@ func is_effect_yztato(effect: Effect) -> bool:
         or effect.key.begins_with("yztato")
         or effect.custom_key.begins_with("yztato")
     )
+
+func get_effect_sign_yztato(effect: Effect, stage: String, default_sign: int) -> int:
+    var rules_by_id: Dictionary = YZTATO_EFFECT_SIGN_RULES["id"]
+    var id: String = effect.get_id()
+    if rules_by_id.has(id):
+        return rules_by_id[id].get(stage, default_sign)
+
+    var rules_by_key_hash: Dictionary = YZTATO_EFFECT_SIGN_RULES["key_hash"]
+    var key_hash: int = effect.key_hash
+    if rules_by_key_hash.has(key_hash):
+        return rules_by_key_hash[key_hash].get(stage, default_sign)
+
+    var rules_by_custom_key_hash: Dictionary = YZTATO_EFFECT_SIGN_RULES["custom_key_hash"]
+    var custom_key_hash: int = effect.custom_key_hash
+    if rules_by_custom_key_hash.has(custom_key_hash):
+        return rules_by_custom_key_hash[custom_key_hash].get(stage, default_sign)
+
+    return default_sign

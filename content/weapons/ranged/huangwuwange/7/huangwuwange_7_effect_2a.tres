@@ -26,5 +26,5 @@ text_key = "EFFECT_YZTATO_UPGRADE_WHEN_KILLED_ENEMIES"
 value = 550
 custom_key = "yztato_upgrade_when_killed_enemies"
 storage_method = 1
-effect_sign = 1
+effect_sign = 0
 custom_args = [ SubResource( 1 ), SubResource( 2 ) ]
