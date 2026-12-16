@@ -2,7 +2,9 @@ extends "res://ui/menus/ingame/upgrades_ui.gd"
 
 # ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
 func _on_choose_button_pressed(upgrade_data: UpgradeData, player_index: int) -> void:
-    _yztato_extra_upgrade(player_index)
+    var selected_upgrade = _showing_option[player_index]
+    if not selected_upgrade.has_meta("yztato_extra_upgrade"):
+        _yztato_extra_upgrade(player_index)
     ._on_choose_button_pressed(upgrade_data, player_index)
 
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
@@ -34,6 +36,7 @@ func _yztato_extra_upgrade(player_index: int) -> void:
         var upgrade_to_process: UpgradeToProcess = UpgradeToProcess.new()
         upgrade_to_process.level = level
         upgrade_to_process.player_index = player_index
+        upgrade_to_process.set_meta("yztato_extra_upgrade", true)
         _upgrades_to_process[player_index].push_front(upgrade_to_process)
 
         main._players_ui[player_index].update_level_label()
