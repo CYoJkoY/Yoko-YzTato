@@ -51,7 +51,7 @@ func build_from_enemies(enemies: Array) -> bool:
     if candidates.empty():
         return false
     candidates.shuffle()
-    candidates = candidates.slice(0, min(MAX_PARTS, candidates.size()))
+    candidates = candidates.slice(0, min(MAX_PARTS, candidates.size()) as int)
     var composite: Texture = _compose_textures(_get_part_textures(candidates))
     if composite == null:
         return false
@@ -135,7 +135,11 @@ func _make_ranged_ability(behavior: ShootingAttackBehavior, source: Node) -> Dic
     ability.damage = max(_get_projectile_damage(behavior), _get_source_damage(source))
     ability.projectile_count = clamp(behavior.number_projectiles, 1, MAX_PROJECTILES)
     ability.projectile_spread = behavior.projectile_spread
-    ability.projectile_speed = clamp(behavior.projectile_speed, MIN_PROJECTILE_SPEED, MAX_PROJECTILE_SPEED)
+    ability.projectile_speed = clamp(
+        behavior.projectile_speed,
+        MIN_PROJECTILE_SPEED,
+        MAX_PROJECTILE_SPEED
+    )
     return ability
 
 # A disabled behavior only fires when its enemy triggers it by hand (a pufferfish
@@ -214,7 +218,11 @@ func _frames_to_seconds(frames: float) -> float:
 # bounded to something it can actually shoot across.
 func _clamp_range(behavior: AttackBehavior) -> float:
     var reach: float = max(float(behavior.max_range), MELEE_RANGE)
-    return clamp(reach, max(float(behavior.min_range) + MELEE_RANGE, MELEE_RANGE), MAX_ABILITY_RANGE)
+    return clamp(
+        reach,
+        max(float(behavior.min_range) + MELEE_RANGE, MELEE_RANGE),
+        MAX_ABILITY_RANGE
+    )
 
 func _get_projectile_damage(behavior: ShootingAttackBehavior) -> int:
     if behavior.projectile_damage > 0:
@@ -234,7 +242,11 @@ func _compose_textures(textures: Array) -> Texture:
         var panel_size: Vector2 = PANEL_STRIP_SIZE if index == 2 else PANEL_HALF_SIZE
         var panel: Image = _make_panel(textures[index], panel_size)
         if panel != null:
-            canvas.blit_rect(panel, Rect2(Vector2.ZERO, panel.get_size()), _get_panel_position(index))
+            canvas.blit_rect(
+                panel,
+                Rect2(Vector2.ZERO, panel.get_size()),
+                _get_panel_position(index)
+            )
     var composite: ImageTexture = ImageTexture.new()
     composite.create_from_image(canvas, Texture.FLAG_FILTER)
     return composite
@@ -296,7 +308,10 @@ func _find_nearest_enemy():
 func _pick_ready_ability(distance: float) -> int:
     for index in _abilities.size():
         var ability: Dictionary = _abilities[index]
-        if ability.remaining > 0.0 or not Utils.is_between(distance, ability.min_range, ability.max_range):
+        if (
+            ability.remaining > 0.0
+            or not Utils.is_between(distance as int, ability.min_range, ability.max_range)
+        ):
             continue
         return index
     return -1
@@ -314,7 +329,10 @@ func _use_ability(index: int, target: Node) -> void:
         KIND_LEAP:
             _start_leap(ability, target)
         _:
-            target.take_damage(ability.damage + _get_suture_bonus(), TakeDamageArgs.new(player_index))
+            target.take_damage(
+                ability.damage + _get_suture_bonus(),
+                TakeDamageArgs.new(player_index)
+            )
 
 func _get_suture_bonus() -> int:
     if player_index < 0:
@@ -375,7 +393,11 @@ func _integrate_forces(state: Physics2DDirectBodyState) -> void:
     if _chase_target_position == null or not _can_move or _move_locked:
         return
     var to_target: Vector2 = _chase_target_position - state.transform.origin
-    state.linear_velocity = to_target.normalized() * _chase_speed if to_target.length() > 4.0 else Vector2.ZERO
+    state.linear_velocity = (
+        to_target.normalized() * _chase_speed
+        if to_target.length() > 4.0
+        else Vector2.ZERO
+    )
 
 func _advance_charge(state: Physics2DDirectBodyState) -> void:
     state.linear_velocity = _active_charge.direction * _active_charge.speed
@@ -399,7 +421,10 @@ func _apply_leap_damage(leap: Dictionary) -> void:
         return
     for candidate in _get_valid_enemies(_entity_spawner_ref.get_all_enemies(false)):
         if global_position.distance_to(candidate.global_position) <= leap.radius:
-            candidate.take_damage(leap.damage + _get_suture_bonus(), TakeDamageArgs.new(player_index))
+            candidate.take_damage(
+                leap.damage + _get_suture_bonus(),
+                TakeDamageArgs.new(player_index)
+            )
 
 func _apply_charge_damage(charge: Dictionary) -> void:
     if _entity_spawner_ref == null:
@@ -418,4 +443,3 @@ func respawn() -> void:
     _abilities.clear()
     _active_charge.clear()
     _active_leap.clear()
-
