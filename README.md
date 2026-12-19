@@ -60,6 +60,12 @@ Runtime extensions remain organized around the system that owns the behavior.
 
 `mod_main.gd` is the runtime entry point.
 
+Sword Immortal uses the self-contained `content/projectiles/player/immortal_sword/` style (monochrome sword and animated mist). Flying-sword mode `1` remains serialized as `1`; mode `0` still belongs to Qi Sword Wielder.
+
+`content/projectiles/player/weapon_projectile.gd` is an opt-in weapon-hit proxy for replacement projectiles. Spawn it with the originating `Weapon`, a snapshot of its current stats, and `args.effects = weapon.effects`; assign an attack ID before spawning a volley. It forwards hit / critical / kill / one-shot / critical-gold events through the source hitbox's registered callbacks, replacing hitbox-bound arguments and temporarily providing the actual impact hitbox to synchronous weapon callbacks. Native weapon callbacks own lifesteal and damage tracking, so the proxy does not run those a second time. Pool return clears the source references; reuse restores the kill-event subscription removed by the base pool. Do not additionally bind the weapon's hit/kill callbacks to the projectile signals.
+
+This preserves standard weapon effects and mod callbacks using the same combat contracts without per-effect or per-mod branches. It cannot reproduce custom attack animations, unrelated collision listeners, or asynchronous code that later reads the weapon's scene-local hitbox. Those systems need to consume the supplied impact hitbox explicitly; arbitrary third-party behavior cannot be guaranteed by a generic proxy.
+
 Kill-based stat gains and weapon upgrades, pickup-count stat gains, and flying-sword thresholds are positive effects. Their `value` is temporarily treated as negative only while cursing, so the threshold decreases; the resulting effect remains positive and cannot be removed as a mutation penalty. `extensions/dlc_1_data.gd` owns the sign rules in independent `id`, `key_hash`, and `custom_key_hash` dictionaries. The first matching entry wins in that order. Kill-based stat gains also retain their separate cursed `scaling_percent` adjustment.
 
 All YzTato characters declare `required_item_set = "Yoko-YzTato"`, so the game applies its standard disabled-set checks to character selection. Items and weapons use the same registered set for starting-equipment availability and shop pools. Re-enabling the set preserves unlock progress.

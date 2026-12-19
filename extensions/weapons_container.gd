@@ -74,7 +74,7 @@ func _yztato_blade_storm_positions(weapons: Array) -> bool:
         var angle_step: float = TAU / count
 
         for i in count:
-            var node: Node = get_node(node_pattern % (i + 1))
+            var node: Node = get(node_pattern % (i + 1))
             if node == null:
                 continue
 
