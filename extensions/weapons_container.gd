@@ -4,41 +4,48 @@ extends "res://entities/units/player/weapons_container.gd"
 
 const _LAYOUT_CONFIG: Dictionary = {
     1: {
-        "node_pattern": "_one_weapon_attachment_%d",
         "plus_angle": 0.5 * PI,
         "reindex": {}
     },
 
     2: {
-        "node_pattern": "_two_weapons_attachment_%d",
         "plus_angle": 0.0 * PI,
         "reindex": {}
     },
 
     3: {
-        "node_pattern": "_three_weapons_attachment_%d",
         "plus_angle": 0.166666 * PI,
         "reindex": {}
     },
 
     4: {
-        "node_pattern": "_four_weapons_attachment_%d",
         "plus_angle": 0.25 * PI,
         "reindex": {}
     },
 
     5: {
-        "node_pattern": "_five_weapons_attachment_%d",
         "plus_angle": 0.0,
         "reindex": {3: 4, 4: 3}
     },
 
     6: {
-        "node_pattern": "_six_weapons_attachment_%d",
         "plus_angle": 0.3333333 * PI,
         "reindex": {3: 5, 4: 3, 5: 4}
     },
 }
+
+const _LAYOUT_NODE_PATHS: Dictionary = {
+    1: ["One/Attach1"],
+    2: ["Two/Attach1", "Two/Attach2"],
+    3: ["Three/Attach1", "Three/Attach2", "Three/Attach3"],
+    4: ["Four/Attach1", "Four/Attach2", "Four/Attach3", "Four/Attach4"],
+    5: ["Five/Attach1", "Five/Attach2", "Five/Attach3", "Five/Attach4", "Five/Attach5"],
+    6: ["Six/Attach1", "Six/Attach2", "Six/Attach3", "Six/Attach4", "Six/Attach5", "Six/Attach6"],
+}
+
+# Layout nodes are resolved once per container instead of by path string on
+# every weapon-position update.
+var _yztato_layout_nodes: Dictionary = {}
 
 # ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
 
@@ -68,13 +75,17 @@ func _yztato_blade_storm_positions(weapons: Array) -> bool:
         if layout == null:
             return false
 
-        var node_pattern: String = layout["node_pattern"]
         var plus_angle: float = layout["plus_angle"]
         var reindex: Dictionary = layout["reindex"]
         var angle_step: float = TAU / count
+        var nodes: Array = _yztato_layout_nodes.get(count, [])
+        if nodes.empty():
+            for node_path in _LAYOUT_NODE_PATHS[count]:
+                nodes.append(get_node_or_null(node_path))
+            _yztato_layout_nodes[count] = nodes
 
         for i in count:
-            var node: Node = get(node_pattern % (i + 1))
+            var node: Node = nodes[i]
             if node == null:
                 continue
 

@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/projectiles/player/immortal_sword/immortal_mist.shader" type="Shader" id=1]
+
+[resource]
+shader = ExtResource( 1 )

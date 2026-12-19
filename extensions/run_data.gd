@@ -3,7 +3,6 @@ extends "res://singletons/run_data.gd"
 var _yztato_stat_check_elapsed: float = 0.0
 
 func _physics_process(delta: float) -> void:
-    ._physics_process(delta)
     _yztato_stat_check_elapsed += delta
     if _yztato_stat_check_elapsed < 0.5:
         return
@@ -52,13 +51,22 @@ func _yztato_update_specific_tag_item_bonuses(player_index: int) -> void:
 
     old_specific_tag_item_bonus.clear()
 
-    var items: Array = get_player_items_ref(player_index)
+    var specific_tag_effects: Array = effects[Utils.yztato_specific_tag_item_bonus_hash]
+    if specific_tag_effects.empty():
+        return
+
+    # One pass over the inventory, counting only the tags some effect asks for,
+    # instead of building a dictionary of every tag the player owns.
     var specific_tag_item_bonuses: Dictionary = {}
+    for effect in specific_tag_effects:
+        specific_tag_item_bonuses[effect[2]] = 0
+    var items: Array = get_player_items_ref(player_index)
     for item in items:
         for tag in item.tags:
-            specific_tag_item_bonuses[tag] = specific_tag_item_bonuses.get(tag, 0) + 1
+            if specific_tag_item_bonuses.has(tag):
+                specific_tag_item_bonuses[tag] += 1
 
-    for effect in effects[Utils.yztato_specific_tag_item_bonus_hash]:
+    for effect in specific_tag_effects:
         var tag: String = effect[2]
         var tag_count: int = specific_tag_item_bonuses.get(tag, 0)
         if tag_count == 0:

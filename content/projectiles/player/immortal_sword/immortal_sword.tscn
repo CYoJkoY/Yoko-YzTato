@@ -1,28 +1,22 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://projectiles/player_projectile.tscn" type="PackedScene" id=1]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/projectiles/player/weapon_projectile.gd" type="Script" id=2]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/projectiles/player/immortal_sword/immortal_sword.svg" type="Texture" id=3]
-[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/projectiles/player/immortal_sword/immortal_mist.shader" type="Shader" id=4]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 62, 10 )
 
-[sub_resource type="ShaderMaterial" id=2]
-shader = ExtResource( 4 )
-
-[sub_resource type="Animation" id=3]
+[sub_resource type="Animation" id=2]
 length = 0.001
 
 [node name="ImmortalSword" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
-clear_material_when_pooled = false
 
 [node name="Sprite" parent="." index="0"]
 texture = ExtResource( 3 )
 
 [node name="Mist" type="Sprite" parent="Sprite" index="0"]
-material = SubResource( 2 )
 texture = ExtResource( 3 )
 z_index = -1
 scale = Vector2( 1.35, 1.85 )
@@ -32,6 +26,6 @@ position = Vector2( 22, 0 )
 shape = SubResource( 1 )
 
 [node name="AnimationPlayer" parent="." index="2"]
-anims/RESET = SubResource( 3 )
+anims/RESET = SubResource( 2 )
 
 [editable path="Hitbox"]

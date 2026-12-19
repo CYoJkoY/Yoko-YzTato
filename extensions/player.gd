@@ -23,6 +23,13 @@ var _yztato_blade_storm_enabled: bool = false
 var _yztato_blade_storm_attack_speed: float = 0.0
 var _yztato_blade_storm_refresh_timer: float = 0.0
 var _yztato_blade_storm_weapon_count: int = -1
+var _yztato_blade_storm_duration: float = 0.0
+var _yztato_blade_storm_radius: float = 100.0
+var _yztato_blade_storm_angle_step: float = TAU
+var _yztato_blade_storm_standing: bool = false
+# Each entry is [remaining_seconds, stats_change]. Several blood rage triggers
+# can overlap, so every one keeps its own expiry instead of sharing a timer.
+var _yztato_blood_rage_timeouts: Array = []
 
 # ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
 func _ready() -> void:
@@ -31,6 +38,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
     _yztato_delayed_death_process(delta)
+    _yztato_update_blood_rage_timeouts(delta)
 
 func _physics_process(delta: float) -> void:
     _yztato_calculate_blade_storm_attack_speed(delta)
@@ -92,13 +100,16 @@ func _yztato_calculate_blade_storm_attack_speed(delta: float) -> void:
         return
 
     var weapon_count: int = current_weapons.size()
+    var is_standing: bool = _current_movement == Vector2.ZERO
     _yztato_blade_storm_refresh_timer -= delta
     if (
         _yztato_blade_storm_refresh_timer <= 0.0
         or weapon_count != _yztato_blade_storm_weapon_count
+        or is_standing != _yztato_blade_storm_standing
     ):
         _yztato_blade_storm_refresh_timer = 0.25
         _yztato_blade_storm_weapon_count = weapon_count
+        _yztato_blade_storm_standing = is_standing
         _yztato_blade_storm_enabled = RunData.get_player_effect_bool(
             Utils.yztato_blade_storm_hash,
             player_index
@@ -108,12 +119,52 @@ func _yztato_calculate_blade_storm_attack_speed(delta: float) -> void:
                 Keys.stat_attack_speed_hash,
                 player_index
             )
+            _yztato_blade_storm_angle_step = TAU / float(max(1, weapon_count))
+            _yztato_blade_storm_radius = (
+                100.0 if weapon_count <= 6 else 100.0 + (weapon_count - 6) * 10.0
+            )
+            _yztato_blade_storm_duration = _yztato_get_blade_storm_duration(weapon_count)
 
     if not _yztato_blade_storm_enabled:
         return
 
     if weapon_count <= 0:
         return
+
+    # Health, weapon count and attack speed only change the spin speed, which is
+    # recomputed every 0.25 s above instead of on every physics frame.
+    var angle_delta: float = delta / _yztato_blade_storm_duration * TAU
+    _yztato_blade_storm_angle_offset += angle_delta
+    if _yztato_blade_storm_angle_offset >= TAU:
+        _yztato_blade_storm_angle_offset = fmod(_yztato_blade_storm_angle_offset, TAU)
+    var just_wrapped: bool = _yztato_blade_storm_angle_offset < angle_delta
+    var angle_step: float = _yztato_blade_storm_angle_step
+    var radius: float = _yztato_blade_storm_radius
+    for i in range(weapon_count):
+        var weapon: Weapon = current_weapons[i]
+        if not is_instance_valid(weapon):
+            continue
+        var weapon_angle: float = _yztato_blade_storm_angle_offset + i * angle_step
+        var outward: Vector2 = Vector2(cos(weapon_angle), sin(weapon_angle))
+        var outward_angle: float = outward.angle()
+        weapon.call("_yztato_set_blade_storm_angle", outward_angle)
+        weapon.global_position = global_position + outward * radius
+        weapon.global_rotation = outward_angle
+        if weapon.sprite:
+            weapon.sprite.global_rotation = outward_angle
+            weapon.sprite.flip_v = abs(outward_angle) > PI * 0.5
+        if just_wrapped and weapon._hitbox:
+            weapon.disable_hitbox()
+            weapon.enable_hitbox()
+            weapon._hitbox.set_knockback(
+                outward,
+                weapon.current_stats.knockback,
+                player_index
+            )
+
+func _yztato_get_blade_storm_duration(weapon_count: int) -> float:
+    if weapon_count <= 0:
+        return 3.0
 
     var MIN_STORM_DURATION: float = 0.1
     var MAX_STORM_DURATION: float = 6.0
@@ -150,34 +201,7 @@ func _yztato_calculate_blade_storm_attack_speed(delta: float) -> void:
     else:
         storm_duration = clamp(storm_duration, MIN_STORM_DURATION, MAX_STORM_DURATION)
 
-    var angle_delta: float = delta / storm_duration * TAU
-    _yztato_blade_storm_angle_offset += angle_delta
-    if _yztato_blade_storm_angle_offset >= TAU:
-        _yztato_blade_storm_angle_offset = fmod(_yztato_blade_storm_angle_offset, TAU)
-    var just_wrapped: bool = _yztato_blade_storm_angle_offset < angle_delta
-    var angle_step: float = TAU / weapon_count
-    var radius: float = 100.0 if weapon_count <= 6 else 100.0 + (weapon_count - 6) * 10.0
-    for i in range(weapon_count):
-        var weapon: Weapon = current_weapons[i]
-        if not is_instance_valid(weapon):
-            continue
-        var weapon_angle: float = _yztato_blade_storm_angle_offset + i * angle_step
-        var outward: Vector2 = Vector2(cos(weapon_angle), sin(weapon_angle))
-        var outward_angle: float = outward.angle()
-        weapon.call("_yztato_set_blade_storm_angle", outward_angle)
-        weapon.global_position = global_position + outward * radius
-        weapon.global_rotation = outward_angle
-        if weapon.sprite:
-            weapon.sprite.global_rotation = outward_angle
-            weapon.sprite.flip_v = abs(outward_angle) > PI * 0.5
-        if just_wrapped and weapon._hitbox:
-            weapon.disable_hitbox()
-            weapon.enable_hitbox()
-            weapon._hitbox.set_knockback(
-                outward,
-                weapon.current_stats.knockback,
-                player_index
-            )
+    return storm_duration
 
 func _yztato_blood_rage_ready() -> void:
     blood_rage_effects = RunData.get_player_effect(Utils.yztato_blood_rage_hash, player_index)
@@ -418,8 +442,19 @@ func yz_trigger_blood_rage(stats_change: Array, duration: float) -> void:
         if stat_change[1] != 0:
             TempStats.add_stat(stat_change[0], stat_change[1], player_index)
 
-    var timer: SceneTreeTimer = RunData.get_tree().create_timer(duration, false)
-    timer.connect("timeout", self, "yz_on_blood_rage_timeout", [stats_change])
+    # No timer node and no signal connection per trigger: the existing player
+    # process loop drains the due entries.
+    _yztato_blood_rage_timeouts.append([duration, stats_change])
+
+func _yztato_update_blood_rage_timeouts(delta: float) -> void:
+    var index: int = _yztato_blood_rage_timeouts.size() - 1
+    while index >= 0:
+        var timeout: Array = _yztato_blood_rage_timeouts[index]
+        timeout[0] -= delta
+        if timeout[0] <= 0.0:
+            _yztato_blood_rage_timeouts.remove(index)
+            yz_on_blood_rage_timeout(timeout[1])
+        index -= 1
 
 func yz_on_blood_rage_timeout(stats_change: Array) -> void:
     if is_queued_for_deletion() or dead:
