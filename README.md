@@ -43,6 +43,8 @@ content data → NewContentDataDLC1.tres → Yoko-NewContentLoader → Brotato s
 
 `NewContentDataDLC1.tres` is the aggregate DLC resource consumed by the loader.
 
+When MoreGhostExpansionPack is enabled, YzTato owns the `extra_starting_weapons` entries for its 13 characters. The entries reference ghost weapon IDs by string, so YzTato remains loadable without MoreGhostExpansionPack; Yoko-NewContentLoader skips unavailable weapon IDs until that pack is enabled.
+
 ## <img src="assets/readme/icons/architecture.svg" width="20" height="20" alt=""> Runtime model
 
 Runtime extensions remain organized around the system that owns the behavior.
