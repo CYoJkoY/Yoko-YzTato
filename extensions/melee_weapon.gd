@@ -2,8 +2,11 @@ extends "res://weapons/melee/melee_weapon.gd"
 
 const YZTATO_IMMORTAL_SWORD_SCENE: PackedScene = preload("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/immortal_sword/immortal_sword.tscn")
 const YZTATO_HUE_SHIFT_SHADER: ShaderMaterial = preload("res://resources/shaders/hue_shift_shadermat.tres")
-const YZTATO_BOUNCED_PROJECTILE_STATS: Resource = preload("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/default_stats.tres")
-const YZTATO_BOUNCED_PROJECTILE_SCENE: PackedScene = preload("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/default_projectile.tscn")
+# Loaded lazily: these resources hold a RangedWeaponStats, whose _init reads the
+# Utils autoload. A script-level preload can run before autoloads exist, which
+# made Utils resolve to null ("convert_to_hash_array in base 'Nil'").
+const YZTATO_BOUNCED_PROJECTILE_STATS_PATH: String = "res://mods-unpacked/Yoko-YzTato/content/projectiles/player/default_stats.tres"
+const YZTATO_BOUNCED_PROJECTILE_SCENE_PATH: String = "res://mods-unpacked/Yoko-YzTato/content/projectiles/player/default_projectile.tscn"
 
 # ══════════════════════════════════════════ Variables ══════════════════════════════════════════ #
 var _yztato_blade_storm_enabled: bool = false
@@ -209,13 +212,15 @@ func _yztato_init_bounce_resources() -> void:
     if _yztato_bounced_projectile_stats != null:
         return
 
-    _yztato_bounced_projectile_stats = YZTATO_BOUNCED_PROJECTILE_STATS.duplicate()
-    _yztato_bounced_projectile_scene = YZTATO_BOUNCED_PROJECTILE_SCENE.duplicate()
+    var bounced_projectile_stats: Resource = load(YZTATO_BOUNCED_PROJECTILE_STATS_PATH)
+    var bounced_projectile_scene: PackedScene = load(YZTATO_BOUNCED_PROJECTILE_SCENE_PATH)
+    _yztato_bounced_projectile_stats = bounced_projectile_stats.duplicate()
+    _yztato_bounced_projectile_scene = bounced_projectile_scene.duplicate()
     _yztato_bounced_projectile_stats.can_bounce = false
     _yztato_bounced_projectile_stats.piercing = 99
     _yztato_bounced_projectile_stats.max_range = Utils.LARGE_NUMBER
     _yztato_bounced_projectile_stats.projectile_speed = 2000
-    _yztato_bounced_projectile_stats.projectile_scene = YZTATO_BOUNCED_PROJECTILE_SCENE
+    _yztato_bounced_projectile_stats.projectile_scene = bounced_projectile_scene
     _yztato_bounce_args = WeaponServiceSpawnProjectileArgs.new()
     _yztato_bounce_args.from_player_index = player_index
     _yztato_bounce_args.deferred = true
