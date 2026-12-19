@@ -66,17 +66,28 @@ func is_condition_met(index: int, stat_num: float) -> bool:
 func update_subeffects(player_index: int, removing: bool = false) -> void:
     var active: Array = RunData.get_player_effect(Utils.yztato_triggered_subeffects, player_index)
     var stat_num: float = Utils.get_stat(key_hash, player_index)
+    # Set lookups keep this linear: the previous has()/erase() pair scanned the
+    # whole active list once per sub effect.
+    var active_set: Dictionary = {}
+    for active_id in active:
+        active_set[active_id] = true
+    var changed: bool = false
     for i in range(stat_over_values.size()):
         var sub_effect_id: int = get_subeffect_id(i)
         var should_apply: bool = not removing and is_condition_met(i, stat_num)
-        if should_apply and not active.has(sub_effect_id):
+        if should_apply and not active_set.has(sub_effect_id):
             active.append(sub_effect_id)
+            active_set[sub_effect_id] = true
             RunData.apply_effects_array([sub_effects[i]], player_index)
-            RunData._are_player_stats_dirty[player_index] = true
-        elif not should_apply and active.has(sub_effect_id):
+            changed = true
+        elif not should_apply and active_set.has(sub_effect_id):
             active.erase(sub_effect_id)
+            active_set.erase(sub_effect_id)
             RunData.unapply_effects_array([sub_effects[i]], player_index)
-            RunData._are_player_stats_dirty[player_index] = true
+            changed = true
+    # Only flag the stats as dirty when something actually changed.
+    if changed:
+        RunData._are_player_stats_dirty[player_index] = true
 
 func get_args(_player_index: int) -> Array:
     var sub_effects_text: String = ""

@@ -26,6 +26,7 @@ const MAX_PROJECTILE_SPEED: int = 1500
 const MIN_CHARGE_SPEED: float = 200.0
 const CHARGE_HIT_RADIUS: float = 36.0
 const CHASE_MIN_SPEED: float = 80.0
+const NEAREST_ENEMY_RECHECK: float = 0.15
 
 const KIND_MELEE: String = "melee"
 const KIND_RANGED: String = "ranged"
@@ -38,9 +39,10 @@ var _chase_target_position = null
 var _chase_speed: float = 0.0
 var _active_charge: Dictionary = {}
 var _active_leap: Dictionary = {}
+var _nearest_enemy_recheck: float = 0.0
+var _nearest_enemy_cached = null
 
 func _ready() -> void:
-    ._ready()
     can_sleep = false
 
 func update_data(_effect: PetEffect) -> void:
@@ -270,7 +272,6 @@ func _make_panel(texture: Texture, panel_size: Vector2) -> Image:
     return panel
 
 func _physics_process(delta: float) -> void:
-    ._physics_process(delta)
     _chase_target_position = null
     _chase_speed = 0.0
     if _end_of_wave or dead or not RunData.wave_in_progress:
@@ -292,10 +293,17 @@ func _physics_process(delta: float) -> void:
 func _tick_abilities(delta: float) -> void:
     for ability in _abilities:
         ability.remaining = max(0.0, ability.remaining - delta)
+    _nearest_enemy_recheck -= delta
 
 func _find_nearest_enemy():
     if _entity_spawner_ref == null:
         return null
+    # Scanning every enemy is only needed a few times per second; between scans
+    # the last result is reused, which keeps the pet cheap on crowded waves.
+    if _nearest_enemy_recheck > 0.0 and is_instance_valid(_nearest_enemy_cached):
+        if not _nearest_enemy_cached.dead:
+            return _nearest_enemy_cached
+    _nearest_enemy_recheck = NEAREST_ENEMY_RECHECK
     var nearest = null
     var nearest_distance: float = INF
     for candidate in _get_valid_enemies(_entity_spawner_ref.get_all_enemies(false)):
@@ -303,6 +311,7 @@ func _find_nearest_enemy():
         if distance < nearest_distance:
             nearest = candidate
             nearest_distance = distance
+    _nearest_enemy_cached = nearest
     return nearest
 
 func _pick_ready_ability(distance: float) -> int:
@@ -383,7 +392,6 @@ func _start_leap(ability: Dictionary, target: Node) -> void:
     }
 
 func _integrate_forces(state: Physics2DDirectBodyState) -> void:
-    ._integrate_forces(state)
     if not _active_charge.empty():
         _advance_charge(state)
         return

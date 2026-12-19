@@ -1,6 +1,10 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+// Sprite-local UV keeps the mist centered on the sword whatever its scale is.
+// The shader runs only while the sword is visible, and its cost is a handful of
+// exp() calls per pixel, so no extra render pass or viewport is needed.
+
 float cloud(vec2 point, vec2 center, vec2 size) {
     return exp(-dot((point - center) / size, (point - center) / size) * 2.8);
 }
