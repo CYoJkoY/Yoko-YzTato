@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="64" viewBox="0 0 176 64">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#eee"/><stop offset=".5" stop-color="#777"/><stop offset="1" stop-color="#c8c8c8"/>
+    </linearGradient>
+    <linearGradient id="ink"><stop stop-color="#111"/><stop offset="1" stop-color="#777"/></linearGradient>
+  </defs>
+  <path d="M37 30C21 15 15 42 2 26M36 34C17 48 12 25 1 40" fill="none" stroke="#f5f5f5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 32C20 28 18 44 5 40" fill="none" stroke="#333" stroke-width="2"/>
+  <path d="M50 24L143 24 173 32 143 40 50 40 43 32Z" fill="url(#steel)" stroke="#181818" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M55 32H165L142 26H56Z" fill="#fff" opacity=".92"/>
+  <path d="M57 33H153L140 36H57Z" fill="url(#ink)"/>
+  <path d="M79 28L86 31 94 28M101 28L108 31 116 28M125 28L132 31 140 29" fill="none" stroke="#555" stroke-width="1.2"/>
+  <path d="M49 32C51 24 48 20 40 17L43 27 36 32 43 37 40 47C48 44 51 40 49 32Z" fill="#191919" stroke="#eee" stroke-width="1.5"/>
+  <path d="M19 29H40V35H19Z" fill="#202020" stroke="#eee" stroke-width="1.5"/>
+  <path d="M23 29L26 35M29 29L32 35M35 29L38 35" stroke="#ddd" stroke-width="1.5"/>
+  <path d="M17 27L22 32 17 37 12 32Z" fill="#f5f5f5" stroke="#191919" stroke-width="2"/>
+  <circle cx="45" cy="32" r="3" fill="#fafafa"/>
+  <path d="M44 29A3 3 0 0 1 46 35A1.6 1.6 0 0 0 44 32A1.6 1.6 0 0 1 44 29" fill="#222"/>
+</svg>

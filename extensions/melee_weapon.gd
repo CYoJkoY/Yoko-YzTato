@@ -1,6 +1,6 @@
 extends "res://weapons/melee/melee_weapon.gd"
 
-const YZTATO_SWORD_ARRAY_TEXTURE: Texture = preload("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/sword_array/sword_array.webp")
+const YZTATO_IMMORTAL_SWORD_SCENE: PackedScene = preload("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/immortal_sword/immortal_sword.tscn")
 const YZTATO_HUE_SHIFT_SHADER: ShaderMaterial = preload("res://resources/shaders/hue_shift_shadermat.tres")
 
 # ══════════════════════════════════════════ Variables ══════════════════════════════════════════ #
@@ -9,14 +9,13 @@ var _yztato_flying_sword_enabled: bool = false
 var _yztato_has_attacked_target: bool = false
 var _yztato_idle_angle: float = 0.0
 var _yztato_locked_target: Node = null
-var _yztato_sword_array_stats: RangedWeaponStats = null
 var _yztato_bounced_projectile_stats: RangedWeaponStats = null
 var _yztato_bounced_projectile_scene: PackedScene = null
 var _yztato_bounce_args: WeaponServiceSpawnProjectileArgs = null
 var _yztato_bounced_projectile_shader: ShaderMaterial = null
 var _yztato_kill_count_scaling: Dictionary = {}
 
-# ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
 func _ready() -> void:
     _yztato_setup_melee_effects()
     _yztato_setup_flying_sword()
@@ -89,11 +88,15 @@ func shoot() -> void:
         )
         if not flying_sword_dict.empty():
             var qi_value: float = flying_sword_dict.get(0, -1.0)
-            var array_value: float = flying_sword_dict.get(1, -1.0)
+            var immortal_value: float = flying_sword_dict.get(1, -1.0)
             var current_damage = current_stats.damage
             var can_attack: bool = qi_value >= 0 and qi_value < current_damage
-            var can_array: bool = array_value >= 0 and array_value < current_damage
-            if can_attack or can_array:
+            var can_summon: bool = immortal_value >= 0 and immortal_value < current_damage
+            if can_summon:
+                _yztato_summon_immortal_swords()
+                return
+            if can_attack:
+                _is_shooting = false
                 return
 
     .shoot()
@@ -176,16 +179,11 @@ func _yztato_process_flying_sword(player_index: int) -> void:
         return
 
     var qi_value: float = flying_sword_dict.get(0, -1.0)
-    var array_value: float = flying_sword_dict.get(1, -1.0)
     var current_damage = current_stats.damage
     var can_attack: bool = qi_value >= 0 and qi_value < current_damage
-    var can_array: bool = array_value >= 0 and array_value < current_damage
 
     if can_attack:
         _yztato_process_attack_mode()
-    if can_array:
-        var player_level: int = RunData.players_data[player_index].current_level
-        _yztato_process_sword_array_mode(player_level)
 
 func _yztato_flying_sword_on_hit(thing_hit: Node) -> void:
     var flying_sword_dict: Dictionary = RunData.get_player_effect(
@@ -235,14 +233,24 @@ func _yztato_process_attack_mode() -> void:
             _hitbox.enable()
             _yztato_move_to_target(target)
 
-func _yztato_process_sword_array_mode(player_level: int) -> void:
-    if _current_cooldown > 0 or _targets_in_range.empty():
+func _yztato_summon_immortal_swords() -> void:
+    var targets: Array = []
+    for target in _targets_in_range:
+        if is_instance_valid(target) and target is Unit and not target._pending_die:
+            targets.append(target)
+    if targets.empty():
+        _is_shooting = false
         return
-    _targets_in_range.shuffle()
+    targets.shuffle()
+    _nb_shots_taken += 1
+    var attack_id: int = _shooting_behavior._get_next_attack_id()
+    _hitbox.player_attack_id = attack_id
+    var player_level: int = RunData.players_data[player_index].current_level
     var sword_count: int = int(clamp(player_level / 2, 1, 16))
-    var target_count: int = _targets_in_range.size()
-    for i in sword_count:
-        _yztato_create_sword_projectile(_targets_in_range[i % target_count])
+    var projectile_stats: RangedWeaponStats = _yztato_get_immortal_sword_stats()
+    for sword_index in sword_count:
+        _yztato_create_immortal_sword(targets[sword_index % targets.size()],
+            sword_index, sword_count, projectile_stats)
     _current_cooldown = get_next_cooldown() * 2.5
     _is_shooting = false
 
@@ -256,42 +264,46 @@ func _yztato_select_target() -> Node:
     _yztato_locked_target = null
     return null
 
-func _yztato_create_sword_projectile(target: Node) -> void:
-    var offset_x = Utils._rng.randi_range(-200, 200)
-    var offset_y = Utils._rng.randi_range(-200, 200)
-    var project_position: Vector2 = target.global_position - Vector2(offset_x, offset_y)
+func _yztato_get_immortal_sword_stats() -> RangedWeaponStats:
+    var projectile_stats: RangedWeaponStats = RangedWeaponStats.new()
+    var projectile_properties: Dictionary = {}
+    for property in projectile_stats.get_property_list():
+        if property.usage & PROPERTY_USAGE_STORAGE:
+            projectile_properties[property.name] = true
+    for property in current_stats.get_property_list():
+        if property.name != "script" and projectile_properties.has(property.name):
+            projectile_stats.set(property.name, current_stats.get(property.name))
+    projectile_stats.projectile_scene = YZTATO_IMMORTAL_SWORD_SCENE
+    projectile_stats.piercing = 99
+    projectile_stats.piercing_dmg_reduction = 0.0
+    projectile_stats.bounce = 0
+    projectile_stats.can_bounce = false
+    projectile_stats.max_range = int(max(300, current_stats.max_range + 150))
+    projectile_stats.projectile_speed = 1500
+    return projectile_stats
+
+func _yztato_create_immortal_sword(
+    target: Node,
+    sword_index: int,
+    sword_count: int,
+    projectile_stats: RangedWeaponStats
+) -> void:
+    var orbit_angle: float = TAU * float(sword_index) / float(sword_count) - PI * 0.5
+    var project_position: Vector2 = _parent.global_position + Vector2(0, -32)
+    project_position += Vector2(cos(orbit_angle) * 85.0, sin(orbit_angle) * 50.0)
     var direction_to_target: float = (target.global_position - project_position).angle()
-
-    if _yztato_sword_array_stats == null:
-        _yztato_sword_array_stats = load("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/default_stats.tres").duplicate()
-        _yztato_sword_array_stats.piercing = 99
-        _yztato_sword_array_stats.max_range = 300
-        _yztato_sword_array_stats.can_bounce = false
-
-        var modified_scene: PackedScene = load("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/default_projectile.tscn").duplicate()
-        modified_scene._bundled["variants"][2] = YZTATO_SWORD_ARRAY_TEXTURE
-        _yztato_sword_array_stats.projectile_scene = modified_scene
-
-    _yztato_sword_array_stats.damage = current_stats.damage
-    _yztato_sword_array_stats.crit_chance = current_stats.crit_chance
-    _yztato_sword_array_stats.crit_damage = current_stats.crit_damage
-    _yztato_sword_array_stats.lifesteal = current_stats.lifesteal
-    var args = WeaponServiceSpawnProjectileArgs.new()
+    var args: WeaponServiceSpawnProjectileArgs = WeaponServiceSpawnProjectileArgs.new()
     args.from_player_index = player_index
-    var sword_array_projectile: Node = WeaponService.spawn_projectile(
+    args.effects = effects
+    args.knockback_direction = Vector2.RIGHT.rotated(direction_to_target)
+    args.damage_tracking_key_hash = _hitbox.damage_tracking_key_hash
+    WeaponService.spawn_projectile(
         project_position,
-        _yztato_sword_array_stats,
+        projectile_stats,
         direction_to_target,
         self,
         args
     )
-    if not sword_array_projectile.is_connected("hit_something", self, "on_weapon_hit_something"):
-        sword_array_projectile.connect(
-            "hit_something",
-            self,
-            "on_weapon_hit_something",
-            [sword_array_projectile._hitbox]
-        )
 
 func _yztato_move_to_target(target: Node) -> void:
     var dist_to_player: float = global_position.distance_squared_to(target.global_position)
@@ -325,7 +337,7 @@ func _yztato_get_idle_position() -> Vector2:
 
     return Vector2(_parent.global_position.x + offset_x, _parent.global_position.y + offset_y - 24)
 
-# ══════════════════════════════════════════ Method ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Methods ══════════════════════════════════════════ #
 func _yztato_connect_melee_signals(effect_type: String) -> void:
     var node_range: Area2D = $Range
     node_range.collision_mask |= Utils.ENEMY_PROJECTILES_BIT
@@ -364,6 +376,7 @@ func _yztato_connect_melee_signals(effect_type: String) -> void:
                     [tracking_key_hashes, bounce_values, node_hit_box]
                 )
 
+# ══════════════════════════════════════════ Signals ══════════════════════════════════════════ #
 func _yztato_on_Range_area_entered(area: Area2D) -> void:
     if area.get_parent() is EnemyProjectile:
         _targets_in_range.append(area)

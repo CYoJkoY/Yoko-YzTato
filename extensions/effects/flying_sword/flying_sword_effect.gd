@@ -2,7 +2,7 @@ extends Effect
 
 enum ModeType {
     Qi,
-    SwordArray,
+    ImmortalSword,
 }
 
 export(ModeType) var mode_type = ModeType.Qi
