@@ -102,6 +102,11 @@ func get_direction_and_calculate_target() -> float:
 
     return.get_direction_and_calculate_target()
 
+func enable_hitbox() -> void:
+    .enable_hitbox()
+    if _yztato_blade_storm_enabled and _hitbox is Hitbox:
+        _hitbox.active = true
+
 func shoot() -> void:
     if _yztato_blade_storm_enabled:
         return
@@ -171,17 +176,11 @@ func _yztato_setup_blade_storm() -> void:
     if not _yztato_blade_storm_enabled:
         return
 
-    var node_collision: CollisionShape2D = $Sprite/Hitbox/Collision
+    var node_hit_box: Hitbox = _hitbox as Hitbox
+    if not is_instance_valid(node_hit_box):
+        return
 
-    if node_collision.shape != null and not node_collision.shape.resource_local_to_scene:
-        node_collision.shape = node_collision.shape.duplicate()
-
-    var offset: float = node_collision.shape.extents.x * 0.5
-    node_collision.shape.extents.x = offset
-    node_collision.position.x *= 0.5
-    node_collision.position.x += offset
-
-    var node_hit_box: Hitbox = $Sprite/Hitbox
+    _yztato_adjust_blade_storm_collision(node_hit_box._collision)
     node_hit_box.monitoring = true
     node_hit_box.collision_mask = Utils.ENEMY_PROJECTILES_BIT
     if not node_hit_box.is_connected("area_entered", self, "_yztato_on_Hitbox_area_entered_erase"):
@@ -367,6 +366,16 @@ func _yztato_get_idle_position() -> Vector2:
     return Vector2(_parent.global_position.x + offset_x, _parent.global_position.y + offset_y - 24)
 
 # ══════════════════════════════════════════ Methods ══════════════════════════════════════════ #
+func _yztato_adjust_blade_storm_collision(collision: CollisionShape2D) -> void:
+    if not is_instance_valid(collision) or not collision.shape is RectangleShape2D:
+        return
+
+    var rectangle: RectangleShape2D = collision.shape.duplicate()
+    var offset: float = rectangle.extents.x * 0.5
+    rectangle.extents.x = offset
+    collision.shape = rectangle
+    collision.position.x = collision.position.x * 0.5 + offset
+
 func _yztato_connect_melee_signals(effect_type: String) -> void:
     var node_range: Area2D = $Range
     node_range.collision_mask |= Utils.ENEMY_PROJECTILES_BIT
