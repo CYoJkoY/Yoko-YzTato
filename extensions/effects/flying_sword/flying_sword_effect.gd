@@ -25,10 +25,11 @@ func unapply(player_index: int) -> void:
     var effects: Dictionary = RunData.get_player_effects(player_index)
     effects[key_hash][mode_type] = -1
 
-func get_args(_player_index: int) -> Array:
-    var limit: String = tr("YZTATO_WEAPON_DAMAGE_LIMIT").format([str(value)]) if value > 0 else ""
+func get_args(player_index: int) -> Array:
+    var limit: String = str(value) if value > 0 else "-"
+    var sword_count: int = int(clamp(RunData.get_player_level(player_index) / 2, 0, 16)) + 1
 
-    return [limit]
+    return [str(sword_count), limit]
 
 func serialize() -> Dictionary:
     var serialized =.serialize()
