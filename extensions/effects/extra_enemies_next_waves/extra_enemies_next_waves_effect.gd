@@ -6,7 +6,8 @@ export(int) var waves: int = 0
 export(String) var tracking_key = ""
 var tracking_key_hash: int = Keys.empty_hash
 
-# ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
+
 func duplicate(subresources := false) -> Resource:
     var duplication =.duplicate(subresources)
     if tracking_key_hash == Keys.empty_hash and tracking_key != "":
@@ -28,14 +29,38 @@ func apply(player_index: int) -> void:
         return
 
     var effects: Dictionary = RunData.get_player_effects(player_index)
-    effects[key_hash].append([extra_group_data.resource_path, value, waves, tracking_key_hash])
+    effects[key_hash].append([
+        extra_group_data.resource_path, value, waves, tracking_key_hash, waves, added_by_mutation
+    ])
 
 func unapply(player_index: int) -> void:
     if key_hash == Keys.empty_hash:
         return
 
     var effects: Dictionary = RunData.get_player_effects(player_index)
-    effects[key_hash].erase([extra_group_data.resource_path, value, waves, tracking_key_hash])
+    var scheduled_effects: Array = effects[key_hash]
+    var group_path: String = extra_group_data.resource_path
+    var matching_index: int = -1
+    for index in scheduled_effects.size():
+        var entry: Array = scheduled_effects[index]
+        if entry[0] != group_path or entry[1] != value or entry[3] != tracking_key_hash:
+            continue
+        if entry.size() == 4:
+            if matching_index == -1 and entry[2] <= waves:
+                matching_index = index
+        elif entry[4] == waves and entry[5] == added_by_mutation:
+            matching_index = index
+            break
+
+    if matching_index == -1:
+        return
+
+    scheduled_effects.remove(matching_index)
+    var remaining_waves: int = 0
+    for entry in scheduled_effects:
+        if entry[3] == tracking_key_hash:
+            remaining_waves = max(remaining_waves, int(entry[2]))
+    RunData.ncl_set_effect_tracking_value(tracking_key_hash, remaining_waves, player_index)
 
 func get_args(_player_index: int) -> Array:
     var args: Array =.get_args(_player_index)
