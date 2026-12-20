@@ -60,6 +60,8 @@ Runtime extensions remain organized around the system that owns the behavior.
 
 `mod_main.gd` is the runtime entry point.
 
+Blade Dancer uses the weapon's existing `Hitbox`. Its legacy horizontal adjustment applies only to a copy of the primary `RectangleShape2D`; circular and other shapes retain their original local geometry, and an absent shape skips the adjustment. The orbit and projectile-erasure setup do not depend on rectangle geometry. When the orbit enables the collision, it also restores the `Hitbox.active` damage gate. Weapons still need to follow the base `Hitbox` lifecycle; custom attack animations are not replayed by the orbit.
+
 Sword Immortal uses the self-contained `content/projectiles/player/immortal_sword/` style (monochrome sword and animated mist). Flying-sword mode `1` remains serialized as `1`; mode `0` still belongs to Qi Sword Wielder.
 
 `content/projectiles/player/weapon_projectile.gd` is an opt-in weapon-hit proxy for replacement projectiles. Spawn it with the originating `Weapon`, a snapshot of its current stats, and `args.effects = weapon.effects`; assign an attack ID before spawning a volley. It forwards hit / critical / kill / one-shot / critical-gold events through the source hitbox's registered callbacks, replacing hitbox-bound arguments and temporarily providing the actual impact hitbox to synchronous weapon callbacks. Native weapon callbacks own lifesteal and damage tracking, so the proxy does not run those a second time. Pool return clears the source references; reuse restores the kill-event subscription removed by the base pool. Do not additionally bind the weapon's hit/kill callbacks to the projectile signals.
