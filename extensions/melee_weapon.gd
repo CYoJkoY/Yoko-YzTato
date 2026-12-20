@@ -1,6 +1,7 @@
 extends "res://weapons/melee/melee_weapon.gd"
 
 const YZTATO_IMMORTAL_SWORD_SCENE: PackedScene = preload("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/immortal_sword/immortal_sword.tscn")
+const YZTATO_SWORD_COMBAT = preload("res://mods-unpacked/Yoko-YzTato/extensions/effects/sword_combat.gd")
 const YZTATO_HUE_SHIFT_SHADER: ShaderMaterial = preload("res://resources/shaders/hue_shift_shadermat.tres")
 # Loaded lazily: these resources hold a RangedWeaponStats, whose _init reads the
 # Utils autoload. A script-level preload can run before autoloads exist, which
@@ -258,13 +259,12 @@ func _yztato_summon_immortal_swords() -> void:
     _nb_shots_taken += 1
     var attack_id: int = _shooting_behavior._get_next_attack_id()
     _hitbox.player_attack_id = attack_id
-    var player_level: int = RunData.players_data[player_index].current_level
-    var sword_count: int = int(clamp(player_level / 2, 0, 16)) + 1
+    var sword_count: int = YZTATO_SWORD_COMBAT.sword_count(RunData.get_player_level(player_index))
     var projectile_stats: RangedWeaponStats = _yztato_get_immortal_sword_stats()
     for sword_index in sword_count:
         _yztato_create_immortal_sword(targets[sword_index % targets.size()],
             sword_index, sword_count, projectile_stats)
-    _current_cooldown = get_next_cooldown() * 2.5
+    _current_cooldown = YZTATO_SWORD_COMBAT.sword_cooldown(get_next_cooldown())
     _is_shooting = false
     targets.clear()
 
@@ -293,10 +293,10 @@ func _yztato_get_immortal_sword_stats() -> RangedWeaponStats:
         if property_name == "script" or property_name == "projectile_scene":
             continue
         projectile_stats.set(property_name, current_stats.get(property_name))
-    projectile_stats.max_range = int(max(300, current_stats.max_range + 150))
+    projectile_stats.max_range = YZTATO_SWORD_COMBAT.sword_range(current_stats.max_range)
     projectile_stats.projectile_speed = 1500
-    projectile_stats.piercing = 99
-    projectile_stats.piercing_dmg_reduction = 0.0
+    projectile_stats.piercing = YZTATO_SWORD_COMBAT.SWORD_PIERCING
+    projectile_stats.piercing_dmg_reduction = YZTATO_SWORD_COMBAT.SWORD_PIERCING_DAMAGE_REDUCTION
     projectile_stats.bounce = 0
     projectile_stats.can_bounce = false
     projectile_stats.projectile_scene = YZTATO_IMMORTAL_SWORD_SCENE

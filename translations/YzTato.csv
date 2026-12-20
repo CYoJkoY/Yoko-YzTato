@@ -1,96 +1,9 @@
 ﻿keys,en,fr,zh,ja,ko,zh_TW,ru,pl,es,pt,de,tr,it
-EFFECT_YZTATO_IMMORTAL_SWORD,"🗡️ [color=#eae2b0]Swords: [/color][color=#eeeeee]{0} per volley, +1 every 2 levels (max 17)[/color]
-🎯 [color=#eae2b0]Homing: [/color][color=#eeeeee]turns toward enemies[/color]
-💥 [color=#eae2b0]Inherits: [/color][color=#eeeeee]damage, size, range, knockback[/color]
-✨ [color=#eae2b0]On hit: [/color][color=#eeeeee]copies the weapon's hit effects[/color]
-📚 [color=#eae2b0]Requires: [/color][color=#eeeeee]book weapon; damage above {1}[/color]
-⏱️ [color=#eae2b0]Cooldown: [/color][color=#eeeeee]{2}× the weapon cooldown[/color]
-📏 [color=#eae2b0]Range: [/color][color=#eeeeee]max(300, weapon range + 150)[/color]
-🗡 [color=#eae2b0]Piercing: [/color][color=#eeeeee]{3}, no damage falloff[/color]","🗡️ [color=#eae2b0]Épées: [/color][color=#eeeeee]{0} par salve, +1 tous les 2 niveaux (max. 17)[/color]
-🎯 [color=#eae2b0]Poursuite: [/color][color=#eeeeee]se tourne vers les ennemis[/color]
-💥 [color=#eae2b0]Hérite: [/color][color=#eeeeee]dégâts, taille, portée, poussée[/color]
-✨ [color=#eae2b0]À l'impact: [/color][color=#eeeeee]copie les effets de l'arme[/color]
-📚 [color=#eae2b0]Requiert: [/color][color=#eeeeee]arme livre ; dégâts au-dessus de {1}[/color]
-⏱️ [color=#eae2b0]Recharge: [/color][color=#eeeeee]{2}× la recharge de l'arme[/color]
-📏 [color=#eae2b0]Portée: [/color][color=#eeeeee]max(300, portée de l'arme + 150)[/color]
-🗡 [color=#eae2b0]Perforation: [/color][color=#eeeeee]{3}, sans perte de dégâts[/color]","🗡️ [color=#eae2b0]飞剑: [/color][color=#eeeeee]每轮{0}柄，每2级+1（最多17柄）[/color]
-🎯 [color=#eae2b0]追踪: [/color][color=#eeeeee]可转向追击敌人[/color]
-💥 [color=#eae2b0]继承: [/color][color=#eeeeee]伤害、大小、范围、击退[/color]
-✨ [color=#eae2b0]命中: [/color][color=#eeeeee]复制原武器的命中效果[/color]
-📚 [color=#eae2b0]需求: [/color][color=#eeeeee]书本武器；伤害高于{1}[/color]
-⏱️ [color=#eae2b0]冷却: [/color][color=#eeeeee]原武器冷却时间的{2}倍[/color]
-📏 [color=#eae2b0]范围: [/color][color=#eeeeee]取300与原武器范围+150的最大值[/color]
-🗡 [color=#eae2b0]贯穿: [/color][color=#eeeeee]{3}，无伤害衰减[/color]","🗡️ [color=#eae2b0]仙剣: [/color][color=#eeeeee]1回{0}本、2レベルごとに+1（最大17本）[/color]
-🎯 [color=#eae2b0]追尾: [/color][color=#eeeeee]敵を追って向きを変える[/color]
-💥 [color=#eae2b0]継承: [/color][color=#eeeeee]ダメージ・サイズ・射程・ノックバック[/color]
-✨ [color=#eae2b0]ヒット時: [/color][color=#eeeeee]元の武器のヒット効果を複製[/color]
-📚 [color=#eae2b0]要件: [/color][color=#eeeeee]本の武器；ダメージが{1}超[/color]
-⏱️ [color=#eae2b0]クールダウン: [/color][color=#eeeeee]元の武器のクールダウンの{2}倍[/color]
-📏 [color=#eae2b0]射程: [/color][color=#eeeeee]max(300、元の武器の射程+150)[/color]
-🗡 [color=#eae2b0]貫通: [/color][color=#eeeeee]{3}、ダメージは落ちない[/color]","🗡️ [color=#eae2b0]선검: [/color][color=#eeeeee]회당 {0}개, 2레벨마다 +1(최대 17개)[/color]
-🎯 [color=#eae2b0]추적: [/color][color=#eeeeee]적을 향해 회전[/color]
-💥 [color=#eae2b0]계승: [/color][color=#eeeeee]피해, 크기, 사거리, 넉백[/color]
-✨ [color=#eae2b0]적중 시: [/color][color=#eeeeee]원래 무기의 적중 효과 복사[/color]
-📚 [color=#eae2b0]요구: [/color][color=#eeeeee]책 무기; 피해가 {1} 초과[/color]
-⏱️ [color=#eae2b0]쿨다운: [/color][color=#eeeeee]원래 무기 쿨다운의 {2}배[/color]
-📏 [color=#eae2b0]사거리: [/color][color=#eeeeee]max(300, 원래 무기 사거리+150)[/color]
-🗡 [color=#eae2b0]관통: [/color][color=#eeeeee]{3}, 피해 감소 없음[/color]","🗡️ [color=#eae2b0]飛劍: [/color][color=#eeeeee]每輪{0}柄，每2級+1（最多17柄）[/color]
-🎯 [color=#eae2b0]追蹤: [/color][color=#eeeeee]可轉向追擊敵人[/color]
-💥 [color=#eae2b0]繼承: [/color][color=#eeeeee]傷害、大小、範圍、擊退[/color]
-✨ [color=#eae2b0]命中: [/color][color=#eeeeee]複製原武器的命中效果[/color]
-📚 [color=#eae2b0]需求: [/color][color=#eeeeee]書本武器；傷害高於{1}[/color]
-⏱️ [color=#eae2b0]冷卻: [/color][color=#eeeeee]原武器冷卻時間的{2}倍[/color]
-📏 [color=#eae2b0]範圍: [/color][color=#eeeeee]取300與原武器範圍+150的最大值[/color]
-🗡 [color=#eae2b0]貫穿: [/color][color=#eeeeee]{3}，無傷害衰減[/color]","🗡️ [color=#eae2b0]Мечи: [/color][color=#eeeeee]{0} за залп, +1 каждые 2 уровня (макс. 17)[/color]
-🎯 [color=#eae2b0]Наведение: [/color][color=#eeeeee]поворачивает к врагам[/color]
-💥 [color=#eae2b0]Наследует: [/color][color=#eeeeee]урон, размер, дальность, отбрасывание[/color]
-✨ [color=#eae2b0]При попадании: [/color][color=#eeeeee]копирует эффекты оружия при попадании[/color]
-📚 [color=#eae2b0]Требуется: [/color][color=#eeeeee]оружие-книга; урон выше {1}[/color]
-⏱️ [color=#eae2b0]Восстановление: [/color][color=#eeeeee]{2}× восстановление оружия[/color]
-📏 [color=#eae2b0]Дальность: [/color][color=#eeeeee]макс.(300, дальность оружия + 150)[/color]
-🗡 [color=#eae2b0]Пробивание: [/color][color=#eeeeee]{3}, без снижения урона[/color]","🗡️ [color=#eae2b0]Miecze: [/color][color=#eeeeee]{0} na salwę, +1 co 2 poziomy (maks. 17)[/color]
-🎯 [color=#eae2b0]Naprowadzanie: [/color][color=#eeeeee]skręca w stronę wrogów[/color]
-💥 [color=#eae2b0]Dziedziczy: [/color][color=#eeeeee]obrażenia, rozmiar, zasięg, odrzut[/color]
-✨ [color=#eae2b0]Przy trafieniu: [/color][color=#eeeeee]kopiuje efekty trafień broni[/color]
-📚 [color=#eae2b0]Wymaga: [/color][color=#eeeeee]broń księga; obrażenia powyżej {1}[/color]
-⏱️ [color=#eae2b0]Czas odnowienia: [/color][color=#eeeeee]{2}× czas odnowienia broni[/color]
-📏 [color=#eae2b0]Zasięg: [/color][color=#eeeeee]maks.(300, zasięg broni + 150)[/color]
-🗡 [color=#eae2b0]Przeszywanie: [/color][color=#eeeeee]{3}, bez spadku obrażeń[/color]","🗡️ [color=#eae2b0]Espadas: [/color][color=#eeeeee]{0} por descarga, +1 cada 2 niveles (máx. 17)[/color]
-🎯 [color=#eae2b0]Guiado: [/color][color=#eeeeee]gira hacia los enemigos[/color]
-💥 [color=#eae2b0]Hereda: [/color][color=#eeeeee]daño, tamaño, alcance, derribo[/color]
-✨ [color=#eae2b0]Al golpear: [/color][color=#eeeeee]copia los efectos del arma[/color]
-📚 [color=#eae2b0]Requiere: [/color][color=#eeeeee]arma libro; daño superior a {1}[/color]
-⏱️ [color=#eae2b0]Recarga: [/color][color=#eeeeee]{2}× la recarga del arma[/color]
-📏 [color=#eae2b0]Alcance: [/color][color=#eeeeee]máx.(300, alcance del arma + 150)[/color]
-🗡 [color=#eae2b0]Perforación: [/color][color=#eeeeee]{3}, sin pérdida de daño[/color]","🗡️ [color=#eae2b0]Espadas: [/color][color=#eeeeee]{0} por salva, +1 a cada 2 níveis (máx. 17)[/color]
-🎯 [color=#eae2b0]Perseguição: [/color][color=#eeeeee]vira para os inimigos[/color]
-💥 [color=#eae2b0]Herda: [/color][color=#eeeeee]dano, tamanho, alcance, empurrão[/color]
-✨ [color=#eae2b0]Ao acertar: [/color][color=#eeeeee]copia os efeitos da arma[/color]
-📚 [color=#eae2b0]Requer: [/color][color=#eeeeee]arma livro; dano acima de {1}[/color]
-⏱️ [color=#eae2b0]Recarga: [/color][color=#eeeeee]{2}× a recarga da arma[/color]
-📏 [color=#eae2b0]Alcance: [/color][color=#eeeeee]máx.(300, alcance da arma + 150)[/color]
-🗡 [color=#eae2b0]Perfuração: [/color][color=#eeeeee]{3}, sem perda de dano[/color]","🗡️ [color=#eae2b0]Schwerter: [/color][color=#eeeeee]{0} je Salve, +1 alle 2 Stufen (max. 17)[/color]
-🎯 [color=#eae2b0]Zielsuchend: [/color][color=#eeeeee]wendet sich Gegnern zu[/color]
-💥 [color=#eae2b0]Erbt: [/color][color=#eeeeee]Schaden, Größe, Reichweite, Rückstoß[/color]
-✨ [color=#eae2b0]Bei Treffer: [/color][color=#eeeeee]kopiert Treffer-Effekte der Waffe[/color]
-📚 [color=#eae2b0]Benötigt: [/color][color=#eeeeee]Buchwaffe; Schaden über {1}[/color]
-⏱️ [color=#eae2b0]Abklingzeit: [/color][color=#eeeeee]{2}× Waffen-Abklingzeit[/color]
-📏 [color=#eae2b0]Reichweite: [/color][color=#eeeeee]max(300, Waffenreichweite + 150)[/color]
-🗡 [color=#eae2b0]Durchbohren: [/color][color=#eeeeee]{3}, kein Schadensabfall[/color]","🗡️ [color=#eae2b0]Kılıçlar: [/color][color=#eeeeee]Her atışta {0}, 2 seviyede +1 (en fazla 17)[/color]
-🎯 [color=#eae2b0]Güdümlü: [/color][color=#eeeeee]düşmanlara yönelir[/color]
-💥 [color=#eae2b0]Devralır: [/color][color=#eeeeee]hasar, boyut, menzil, itme[/color]
-✨ [color=#eae2b0]İsabette: [/color][color=#eeeeee]silahın isabet etkilerini kopyalar[/color]
-📚 [color=#eae2b0]Gerektirir: [/color][color=#eeeeee]kitap silahı; hasar {1} üzeri[/color]
-⏱️ [color=#eae2b0]Bekleme süresi: [/color][color=#eeeeee]silah bekleme süresinin {2} katı[/color]
-📏 [color=#eae2b0]Menzil: [/color][color=#eeeeee]maks.(300, silah menzili + 150)[/color]
-🗡 [color=#eae2b0]Delici: [/color][color=#eeeeee]{3}, hasar azalmaz[/color]","🗡️ [color=#eae2b0]Spade: [/color][color=#eeeeee]{0} per raffica, +1 ogni 2 livelli (max. 17)[/color]
-🎯 [color=#eae2b0]Inseguimento: [/color][color=#eeeeee]si volge verso i nemici[/color]
-💥 [color=#eae2b0]Eredita: [/color][color=#eeeeee]danno, dimensione, gittata, respinta[/color]
-✨ [color=#eae2b0]Colpisce: [/color][color=#eeeeee]copia gli effetti dell'arma[/color]
-📚 [color=#eae2b0]Richiede: [/color][color=#eeeeee]arma libro; danno oltre {1}[/color]
-⏱️ [color=#eae2b0]Ricarica: [/color][color=#eeeeee]{2}× la ricarica dell'arma[/color]
-📏 [color=#eae2b0]Gittata: [/color][color=#eeeeee]max(300, gittata dell'arma + 150)[/color]
-🗡 [color=#eae2b0]Perforazione: [/color][color=#eeeeee]{3}, nessuna riduzione del danno[/color]"
+EFFECT_YZTATO_IMMORTAL_SWORD,Summons homing swords that inherit weapon hit effects.,Invoque des épées guidées qui héritent des effets à l'impact de l'arme.,召唤追踪仙剑，继承武器的命中效果。,武器の命中効果を引き継ぐ追尾仙剣を召喚。,무기의 적중 효과를 계승하는 추적 선검을 소환합니다.,召喚追蹤仙劍，繼承武器的命中效果。,Призывает самонаводящиеся мечи с эффектами оружия при попадании.,Przyzywa samonaprowadzające miecze z efektami trafienia broni.,Invoca espadas teledirigidas con los efectos de impacto del arma.,Invoca espadas teleguiadas com os efeitos de acerto da arma.,Beschwört zielsuchende Schwerter mit den Treffereffekten der Waffe.,Silahın vuruş etkilerini taşıyan güdümlü kılıçlar çağırır.,Evoca spade a ricerca con gli effetti all'impatto dell'arma.
+YZTATO_SWORDS_PER_VOLLEY,Swords per volley,Épées par salve,每轮飞剑,一斉射の剣数,발사당 선검,每輪飛劍,Мечей за залп,Miecze na salwę,Espadas por salva,Espadas por salva,Schwerter pro Salve,Salvo başına kılıç,Spade per raffica
+YZTATO_SWORD_DAMAGE_REQUIRED,Weapon damage required,Dégâts d'arme requis,武器伤害要求,必要武器ダメージ,필요 무기 피해량,武器傷害要求,Требуемый урон оружия,Wymagane obrażenia broni,Daño de arma requerido,Dano de arma necessário,Nötiger Waffenschaden,Gerekli silah hasarı,Danno dell'arma richiesto
+YZTATO_SWORD_PIERCING_VALUE,{0} (no damage loss),{0} (sans perte de dégâts),{0}（无伤害衰减）,{0}（ダメージ減衰なし）,{0} (피해 감소 없음),{0}（無傷害衰減）,{0} (без потери урона),{0} (bez utraty obrażeń),{0} (sin pérdida de daño),{0} (sem perda de dano),{0} (ohne Schadensverlust),{0} (hasar kaybı yok),{0} (senza perdita di danno)
+YZTATO_SECONDS,{0}s,{0} s,{0} 秒,{0}秒,{0}초,{0} 秒,{0} с,{0} s,{0} s,{0} s,{0} s,{0} sn,{0} s
 WEAPON_YZTATO_CHISEFENGBAO,Red Storm,Tempête rouge,赤色风暴,赤い嵐,붉은 폭풍,赤色風暴,Красная буря,Czerwona burza,Tormenta roja,Tempestade vermelha,Roter Sturm,Kızıl Fırtına,Tempesta rossa
 WEAPON_YZTATO_LIUYEDAO,Lancet,Lancette,柳叶刀,柳葉刀,류엽도,柳葉刀,Ланцет,Lancet,Lanceta,Lanceta,Lanzette,Lanset,Lancetta
 WEAPON_YZTATO_CHUCHANYI,Defibrillagun,Défibrillateur,除颤枪,除細動ガン,제세동기,除顫槍,Дефибриллятор,Defibrylator,Desfibrilador,Desfibrilador,Defibrillator,Defibrilatör,Defibrillatore
@@ -177,7 +90,10 @@ EFFECT_YZTATO_LIFESTEAL_VAL,The maximum value of lifesteal is the weapon's damag
 EFFECT_YZTATO_SET_STAT,"At the end of each wave,{1} becomes {0}","À la fin de chaque vague,{1} devient {0}","每波结束时,{1}变为{0}",各ウェーブ終了時、{1}が{0}になる,"각 웨이브 종료 시, {1}이(가) {0}이(가) 됨","每波結束時,{1}變為{0}",В конце каждой волны {1} становится {0},Na końcu każdej fali {1} staje się {0},"Al final de cada oleada, {1} se convierte en {0}","No final de cada onda, {1} torna-se {0}",Am Ende jeder Welle wird {1} zu {0},"Her dalga sonunda {1}, {0} olur","Alla fine di ogni ondata, {1} diventa {0}"
 EFFECT_YZTATO_FRUIT_PICKED_UP_COUNT,"For every {0} picked up normal fruits,{3} ({4}) will be {2}","Pour chaque {0} fruits normaux ramassés,{3} ({4}) sera {2}","每捡起{0}个正常的果实,{3} ({4}) 将会{2}",{0}個の通常の果実を拾うごとに、{3}({4})が{2}になる,{0}개의 일반 과일을 주울 때마다 {3}({4})이(가) {2},"每撿起{0}個正常的果實,{3} ({4}) 將會{2}",За каждые {0} подобранных обычных фруктов {3} ({4}) станет {2},Za każde {0} podniesionych normalnych owoców {3} ({4}) będzie {2},"Por cada {0} frutas normales recogidas, {3} ({4}) será {2}","Para cada {0} frutas normais pegas, {3} ({4}) será {2}",Für jede {0} aufgehobene normale Frucht wird {3} ({4}) {2},"{0} normal meyve toplandığında, {3} ({4}) {2} olur","Per ogni {0} frutti normali raccolti, {3} ({4}) sarà {2}"
 EFFECT_YZTATO_POISONED_FRUIT_PICKED_UP_COUNT,"For every {0} picked up poisoned fruits,{3} ({4}) will be {2}","Pour chaque {0} fruits empoisonnés ramassés,{3} ({4}) sera {2}","每捡起{0}个有毒的果实,{3} ({4}) 将会{2}",{0}個の毒の果実を拾うごとに、{3}({4})が{2}になる,{0}개의 독과일을 주울 때마다 {3}({4})이(가) {2},"每撿起{0}個有毒的果實,{3} ({4}) 將會{2}",За каждые {0} подобранных отравленных фруктов {3} ({4}) станет {2},Za każde {0} podniesionych zatrutych owoców {3} ({4}) będzie {2},"Por cada {0} frutas envenenadas recogidas, {3} ({4}) será {2}","Para cada {0} frutas envenenadas pegas, {3} ({4}) será {2}",Für jede {0} aufgehobene vergiftete Frucht wird {3} ({4}) {2},"{0} zehirli meyve toplandığında, {3} ({4}) {2} olur","Per ogni {0} frutti avvelenati raccolti, {3} ({4}) sarà {2}"
-EFFECT_YZTATO_BLADE_STORM,"All weapons enter [color=#FF8C00]Blade Storm Mode[/color]: they orbit and strike continuously, and can [color=#FF8C00]erase enemy bullets[/color] on contact. Higher attack speed, fewer weapons and lower current HP increase spin speed. Range increases weapon size. While moving, one full rotation takes 0.1–6 seconds; while standing still, it takes 0.1–0.3 seconds (not always maximum speed).","Votre mode d'attaque devient le [color=#FF8C00]Mode Tempête de Lames[/color], capable d'[color=#FF8C00]effacer les balles ennemies[/color]. La vitesse de rotation est affectée par la Vitesse d'attaque (+), les PV actuels (-) et le nombre d'armes (-) ; la taille de l'arme est affectée par la Portée (+). Lorsque vous restez immobile, la vitesse de rotation atteint instantanément son maximum.",所有武器进入[color=#FF8C00]剑刃风暴模式[/color]：环绕角色持续旋转并攻击，接触敌方子弹时可将其[color=#FF8C00]消除[/color]。攻速越高、武器越少、当前生命值越低，旋转越快。范围会增大武器尺寸。移动时每圈耗时0.1～6秒；静止时为0.1～0.3秒（并非始终达到最高转速）。,武器の攻撃モードが[color=#FF8C00]ブレードストームモード[/color]に変化し、[color=#FF8C00]敵の弾を消し去る[/color]ことができます。回転速度は攻撃速度(+)、現在HP(-)、武器数(-)の影響を受け、武器サイズは範囲(+)の影響を受けます。その場で立ち止まると、回転速度が即座に最大になります。,"무기 공격 방식이 [color=#FF8C00]블레이드 스톰 모드[/color]로 변하며, [color=#FF8C00]적의 총알을 지울[/color] 수 있습니다. 회전 속도는 공격 속도(+), 현재 HP(-), 무기 개수(-)의 영향을 받고, 무기 크기는 범위(+)의 영향을 받습니다. 움직이지 않고 서 있으면 회전 속도가 즉시 최대로 변합니다.",所有武器進入[color=#FF8C00]劍刃風暴模式[/color]：環繞角色持續旋轉並攻擊，接觸敵方子彈時可將其[color=#FF8C00]消除[/color]。攻速越高、武器越少、目前生命值越低，旋轉越快。範圍會增大武器尺寸。移動時每圈耗時0.1～6秒；靜止時為0.1～0.3秒（並非始終達到最高轉速）。,"Режим атаки вашего оружия становится [color=#FF8C00]Режимом Клинковой Бури[/color], который может [color=#FF8C00]уничтожать вражеские снаряды[/color]. Скорость вращения зависит от Скорости атаки (+) , текущего HP (-) и количества оружия (-); размер оружия зависит от Дальности (+). Когда вы стоите на месте, скорость вращения мгновенно становится максимальной.","Tryb ataku twojej broni zmienia się w [color=#FF8C00]Tryb Ostrzy Burzy[/color], który może [color=#FF8C00]kasować pociski wrogów[/color]. Prędkość obrotu zależy od Szybkości ataku (+), obecnego HP (-) i liczby broni (-); rozmiar broni zależy od Zasięgu (+). Gdy stoisz w miejscu, prędkość obrotu natychmiast staje się maksymalna.","Tu modo de ataque con el arma se convierte en [color=#FF8C00]Modo Tormenta de Hojas[/color], que puede [color=#FF8C00]borrar las balas enemigas[/color]. La velocidad de giro se ve afectada por la Velocidad de ataque (+), la vida actual (-) y la cantidad de armas (-); el tamaño del arma se ve afectado por el Alcance (+). Cuando permaneces quieto, la velocidad de giro se vuelve instantáneamente máxima.","Seu modo de ataque da arma se torna o [color=#FF8C00]Modo Tempestade de Lâminas[/color], que pode [color=#FF8C00]apagar os projéteis inimigos[/color]. A velocidade de rotação é afetada pela Velocidade de ataque (+), HP atual (-) e quantidade de armas (-); o tamanho da arma é afetado pelo Alcance (+). Quando você fica parado, a velocidade de rotação se torna instantaneamente máxima.","Dein Angriffsmodus der Waffe wird zu [color=#FF8C00]Klingensturm-Modus[/color], die [color=#FF8C00]gegnerische Geschosse löschen[/color] kann. Die Rotationsgeschwindigkeit wird von Angriffstempo (+) , aktuellen LP (-) und Waffenanzahl (-) beeinflusst; die Waffengröße wird von der Reichweite (+) beeinflusst. Wenn du stillstehst, wird die Rotationsgeschwindigkeit sofort maximal.","Silahınızın saldırı modu [color=#FF8C00]Bıçak Fırtınası Modu[/color] olur ve [color=#FF8C00]düşman mermilerini silebilir[/color]. Dönüş hızı; Saldırı Hızı (+), mevcut can (-) ve silah sayısından (-) etkilenir; silah boyutu Menzil (+) etkisine bağlıdır. Olduğunuz yerde hareketsiz durursanız, dönüş hızı doğrudan maksimuma çıkar.","La modalità di attacco della tua arma diventa [color=#FF8C00]Modalità Tempesta di Lame[/color], che può [color=#FF8C00]cancellare i proiettili nemici[/color]. La velocità di rotazione è influenzata da Velocità d'attacco (+), HP attuali (-) e numero di armi (-); la dimensione dell'arma è influenzata dal Raggio (+). Quando stai fermo, la velocità di rotazione diventa istantaneamente massima."
+EFFECT_YZTATO_BLADE_STORM,Weapons orbit you and destroy enemy projectiles on contact.,Les armes tournent autour de vous et détruisent les projectiles ennemis au contact.,武器绕身旋转攻击，消除碰到的敌方弹幕。,武器が周囲を回って攻撃し、触れた敵弾を消す。,무기가 주위를 돌며 공격하고 닿은 적 투사체를 없앱니다.,武器繞身旋轉攻擊，消除碰到的敵方彈幕。,Оружие вращается вокруг вас и уничтожает вражеские снаряды при контакте.,Broń wiruje wokół ciebie i niszczy wrogie pociski przy kontakcie.,Las armas giran a tu alrededor y destruyen los proyectiles enemigos al tocarlos.,As armas giram ao seu redor e destroem projéteis inimigos ao tocá-los.,Waffen kreisen um dich und zerstören gegnerische Geschosse bei Kontakt.,Silahlar etrafında döner ve temas ettiği düşman mermilerini yok eder.,Le armi ruotano attorno a te e distruggono i proiettili nemici al contatto.
+YZTATO_STORM_ORBIT_RADIUS,Orbit radius,Rayon de rotation,环绕半径,回転半径,회전 반경,環繞半徑,Радиус вращения,Promień obrotu,Radio de giro,Raio de rotação,Rotationsradius,Dönüş yarıçapı,Raggio di rotazione
+YZTATO_STORM_MOVING_PERIOD,Rotation while moving,Tour en mouvement,移动时每圈,移動中の一周,이동 중 한 바퀴,移動時每圈,Оборот в движении,Obrót w ruchu,Vuelta en movimiento,Volta em movimento,Umdrehung in Bewegung,Hareket hâlinde bir tur,Giro in movimento
+YZTATO_STORM_STANDING_PERIOD,Rotation while still,Tour à l'arrêt,静止时每圈,静止中の一周,정지 중 한 바퀴,靜止時每圈,Оборот на месте,Obrót w miejscu,Vuelta en reposo,Volta em repouso,Umdrehung im Stand,Dururken bir tur,Giro da fermo
 EFFECT_YZTATO_LEAVE_FIRE,The burning enemy will [color=#F94E34]leave flames[/color] on the ground,L'ennemi en feu [color=#F94E34]laissera des flammes[/color] au sol,燃烧的敌人会在地面[color=#F94E34]留下火焰[/color],燃えている敵は地面に[color=#F94E34]炎を残す[/color],불타는 적은 바닥에 [color=#F94E34]불꽃을 남긴다[/color],燃燒的敵人會在地面[color=#F94E34]留下火焰[/color],Горящий враг [color=#F94E34]оставит пламя[/color] на земле,Płonący wróg [color=#F94E34]zostawi płomienie[/color] na ziemi,El enemigo ardiente [color=#F94E34]dejará llamas[/color] en el suelo,O inimigo em chamas [color=#F94E34]deixará chamas[/color] no chão,Der brennende Gegner wird [color=#F94E34]Flammen[/color] auf dem Boden hinterlassen,Yanan düşman yerde [color=#F94E34]alevler bırakır[/color],Il nemico in fiamme [color=#F94E34]lascerà fiamme[/color] a terra
 EFFECT_YZTATO_LEAVE_FIRE_CURSED,The burning enemy will [color=#F94E34]leave larger and longer-lasting flames[/color] on the ground,L'ennemi en feu [color=#F94E34]laissera des flammes plus grandes et durables[/color] au sol,燃烧的敌人会在地面[color=#F94E34]留下更大更久的火焰[/color],燃えている敵は地面に[color=#F94E34]より大きく長持ちする炎を残す[/color],불타는 적은 바닥에 [color=#F94E34]더 크고 오래가는 불꽃을 남긴다[/color],燃燒的敵人會在地面[color=#F94E34]留下更大更久的火焰[/color],Горящий враг [color=#F94E34]оставит более крупное и долгое пламя[/color] на земле,Płonący wróg [color=#F94E34]zostawi większe i dłużej trwające płomienie[/color] na ziemi,El enemigo ardiente [color=#F94E34]dejará llamas más grandes y duraderas[/color] en el suelo,O inimigo em chamas [color=#F94E34]deixará chamas maiores e mais duradouras[/color] no chão,Der brennende Gegner wird [color=#F94E34]größere und länger anhaltende Flammen[/color] auf dem Boden hinterlassen,Yanan düşman yerde [color=#F94E34]daha büyük ve uzun süren alevler bırakır[/color],Il nemico in fiamme [color=#F94E34]lascerà fiamme più grandi e durature[/color] a terra
 EFFECT_YZTATO_WEAPON_SET_FILTER,Only [color=#3E68DA]weapons of {0} set[/color] will appear in the shop,Seules les [color=#3E68DA]armes de l'ensemble {0}[/color] apparaîtront dans la boutique,商店里面只会出现[color=#3E68DA]{0}系列的武器[/color],ショップには[color=#3E68DA]{0}シリーズの武器[/color]のみが出現,상점에는 [color=#3E68DA]{0} 시리즈 무기[/color]만 등장,商店裡面只會出現[color=#3E68DA]{0}系列的武器[/color],В магазине будут появляться только [color=#3E68DA]оружие набора {0}[/color],W sklepie pojawią się tylko [color=#3E68DA]bronie z zestawu {0}[/color],Solo [color=#3E68DA]armas del conjunto {0}[/color] aparecerán en la tienda,Apenas [color=#3E68DA]armas do conjunto {0}[/color] aparecerão na loja,Nur [color=#3E68DA]Waffen des {0}-Sets[/color] erscheinen im Laden,Mağazada sadece [color=#3E68DA]{0} setine ait silahlar[/color] görünecek,Solo [color=#3E68DA]armi del set {0}[/color] appariranno nel negozio
