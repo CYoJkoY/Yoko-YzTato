@@ -2,13 +2,15 @@ extends "res://zones/wave_manager.gd"
 
 var _yztato_group_data_cache: Dictionary = {}
 
-# ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
+
 func init(p_wave_timer: Timer, zone_data: ZoneData, wave_data: Resource) -> void:
     .init(p_wave_timer, zone_data, wave_data)
-    _yztato_extra_enemies_next_waves_init(wave_data)
+    yztato_extra_enemies_next_waves_init(wave_data)
 
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
-func _yztato_extra_enemies_next_waves_init(current_wave_data: Resource):
+
+func yztato_extra_enemies_next_waves_init(current_wave_data: Resource) -> void:
     for player_index in RunData.get_player_count():
         var effects: Dictionary = RunData.get_player_effects(player_index)
         var extra_enemies_effects: Array = effects[Utils.yztato_extra_enemies_next_waves_hash]
@@ -35,7 +37,8 @@ func _yztato_extra_enemies_next_waves_init(current_wave_data: Resource):
                 RunData.ncl_set_effect_tracking_value(tracking_key_hash, 0, player_index)
                 continue
 
-            remaining_effects.append([effect[0], group_count, waves_remaining, tracking_key_hash])
+            effect[2] = waves_remaining
+            remaining_effects.append(effect)
             RunData.ncl_set_effect_tracking_value(tracking_key_hash, waves_remaining, player_index)
 
         effects[Utils.yztato_extra_enemies_next_waves_hash] = remaining_effects
