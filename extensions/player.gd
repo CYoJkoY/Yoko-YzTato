@@ -1,5 +1,7 @@
 extends "res://entities/units/player/player.gd"
 
+const YZTATO_SWORD_COMBAT = preload("res://mods-unpacked/Yoko-YzTato/extensions/effects/sword_combat.gd")
+
 # ══════════════════════════════════════════ Variables ══════════════════════════════════════════ #
 var blood_rage_effects: Array = []
 var blood_rage_timeout: int = 0
@@ -24,7 +26,7 @@ var _yztato_blade_storm_attack_speed: float = 0.0
 var _yztato_blade_storm_refresh_timer: float = 0.0
 var _yztato_blade_storm_weapon_count: int = -1
 var _yztato_blade_storm_duration: float = 0.0
-var _yztato_blade_storm_radius: float = 100.0
+var _yztato_blade_storm_radius: float = YZTATO_SWORD_COMBAT.STORM_BASE_RADIUS
 var _yztato_blade_storm_angle_step: float = TAU
 var _yztato_blade_storm_standing: bool = false
 # Each entry is [remaining_seconds, stats_change]. Several blood rage triggers
@@ -120,9 +122,7 @@ func _yztato_calculate_blade_storm_attack_speed(delta: float) -> void:
                 player_index
             )
             _yztato_blade_storm_angle_step = TAU / float(max(1, weapon_count))
-            _yztato_blade_storm_radius = (
-                100.0 if weapon_count <= 6 else 100.0 + (weapon_count - 6) * 10.0
-            )
+            _yztato_blade_storm_radius = YZTATO_SWORD_COMBAT.storm_radius(weapon_count)
             _yztato_blade_storm_duration = _yztato_get_blade_storm_duration(weapon_count)
 
     if not _yztato_blade_storm_enabled:
@@ -166,8 +166,6 @@ func _yztato_get_blade_storm_duration(weapon_count: int) -> float:
     if weapon_count <= 0:
         return 3.0
 
-    var MIN_STORM_DURATION: float = 0.1
-    var MAX_STORM_DURATION: float = 6.0
     var BASE_STORM_DURATION: float = 3.0
 
     # Weapon Count Factor
@@ -196,12 +194,8 @@ func _yztato_get_blade_storm_duration(weapon_count: int) -> float:
     var storm_duration: float = 1.0 / speed_rpm
 
     var is_standing: bool = (_current_movement == Vector2.ZERO)
-    if is_standing:
-        storm_duration = clamp(storm_duration, MIN_STORM_DURATION, MIN_STORM_DURATION * 3.0)
-    else:
-        storm_duration = clamp(storm_duration, MIN_STORM_DURATION, MAX_STORM_DURATION)
-
-    return storm_duration
+    var max_period: float = YZTATO_SWORD_COMBAT.STORM_MAX_STANDING_PERIOD if is_standing else YZTATO_SWORD_COMBAT.STORM_MAX_MOVING_PERIOD
+    return clamp(storm_duration, YZTATO_SWORD_COMBAT.STORM_MIN_PERIOD, max_period)
 
 func _yztato_blood_rage_ready() -> void:
     blood_rage_effects = RunData.get_player_effect(Utils.yztato_blood_rage_hash, player_index)
