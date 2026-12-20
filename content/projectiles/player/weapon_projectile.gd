@@ -1,15 +1,16 @@
 extends "res://projectiles/player_projectile.gd"
 
 const YZTATO_IMMORTAL_SWORD_MIST: ShaderMaterial = preload("res://mods-unpacked/Yoko-YzTato/content/projectiles/player/immortal_sword/immortal_mist_material.tres")
+const YZTATO_IMMORTAL_SWORD_TURN_RATE: float = 5.5
 
 var _yztato_source_weapon: Weapon = null
 var _yztato_source_hitbox: Hitbox = null
+var _yztato_homing_target: Node2D = null
 
 # Connections are copied onto the real projectile hitbox at spawn time. This
 # lets the engine's ordinary hit pipeline deliver the projectile's actual hitbox.
 var _yztato_copied_connections: Array = []
 var _yztato_mist: Sprite = null
-var _yztato_sword_rotation_applied: bool = false
 
 # ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
 func _ready() -> void:
@@ -19,21 +20,32 @@ func _ready() -> void:
         # no per-instance material (and no per-instance shader compile) is needed.
         _yztato_mist.material = YZTATO_IMMORTAL_SWORD_MIST
 func _physics_process(delta: float) -> void:
-    _yztato_align_sprite_to_velocity()
+    if _yztato_is_immortal_sword():
+        _yztato_steer_toward_target(delta)
 
-func _yztato_align_sprite_to_velocity() -> void:
-    if _sprite == null or velocity == Vector2.ZERO:
+func _yztato_is_immortal_sword() -> bool:
+    return _yztato_homing_target != null
+
+func set_homing_target(target: Node2D) -> void:
+    _yztato_homing_target = target
+
+func _yztato_steer_toward_target(delta: float) -> void:
+    if velocity == Vector2.ZERO:
         return
 
-    # The projectile body turns with its velocity; counter-rotating the sprite
-    # keeps the sword horizontal while the mist trail follows the travel.
-    _sprite.rotation = -rotation
-    _yztato_sword_rotation_applied = true
+    if is_instance_valid(_yztato_homing_target) and not _yztato_homing_target.is_queued_for_deletion():
+        var desired_angle: float = ( _yztato_homing_target.global_position - global_position).angle()
+        var angle_delta: float = wrapf(desired_angle - velocity.angle(), -PI, PI)
+        var max_turn: float = YZTATO_IMMORTAL_SWORD_TURN_RATE * delta * _get_time_factor()
+        var turn: float = clamp(angle_delta, -max_turn, max_turn)
+        velocity = velocity.rotated(turn)
+
+    # The SVG blade points along local +X; rotating the projectile itself keeps
+    # the blade tip and collision capsule aligned with the current flight path.
+    rotation = velocity.angle()
 
 func _return_to_pool() -> void:
-    if _yztato_sword_rotation_applied and _sprite != null:
-        _sprite.rotation = 0.0
-        _yztato_sword_rotation_applied = false
+    _yztato_homing_target = null
     for connection in _yztato_copied_connections:
         var signal_source: Object = connection[0]
         var signal_name: String = connection[1]

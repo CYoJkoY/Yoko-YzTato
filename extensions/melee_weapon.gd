@@ -312,6 +312,8 @@ func _yztato_create_immortal_sword(
     var project_position: Vector2 = _parent.global_position + Vector2(0, -32)
     project_position += Vector2(cos(orbit_angle) * 85.0, sin(orbit_angle) * 50.0)
     var direction_to_target: float = (target.global_position - project_position).angle()
+    var launch_side: float = -1.0 if sword_index % 2 == 0 else 1.0
+    var launch_angle: float = direction_to_target + launch_side * 0.24
     if _yztato_immortal_sword_args == null:
         _yztato_immortal_sword_args = WeaponServiceSpawnProjectileArgs.new()
     var args: WeaponServiceSpawnProjectileArgs = _yztato_immortal_sword_args
@@ -322,12 +324,13 @@ func _yztato_create_immortal_sword(
     var projectile: Node = WeaponService.spawn_projectile(
         project_position,
         projectile_stats,
-        direction_to_target,
+        launch_angle,
         self,
         args
     )
     if is_instance_valid(projectile) and projectile is PlayerProjectile:
         projectile._hitbox.player_attack_id = _hitbox.player_attack_id
+        projectile.set_homing_target(target)
 
 func _yztato_move_to_target(target: Node) -> void:
     var dist_to_player: float = global_position.distance_squared_to(target.global_position)
