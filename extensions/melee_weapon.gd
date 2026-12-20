@@ -192,7 +192,7 @@ func _yztato_setup_blade_storm() -> void:
     max_range_ratio = clamp(max_range_ratio, 0.25, 2.5)
     scale = Vector2(max_range_ratio, max_range_ratio)
 
-func _yztato_process_flying_sword(player_index: int) -> void:
+func _yztato_process_flying_sword(_player_index: int) -> void:
     var qi_value: float = _yztato_get_qi_value()
     var can_attack: bool = qi_value >= 0.0 and qi_value < current_stats.damage
 
@@ -259,7 +259,7 @@ func _yztato_summon_immortal_swords() -> void:
     var attack_id: int = _shooting_behavior._get_next_attack_id()
     _hitbox.player_attack_id = attack_id
     var player_level: int = RunData.players_data[player_index].current_level
-    var sword_count: int = int(clamp(player_level / 2, 1, 16))
+    var sword_count: int = int(clamp(player_level / 2, 0, 16)) + 1
     var projectile_stats: RangedWeaponStats = _yztato_get_immortal_sword_stats()
     for sword_index in sword_count:
         _yztato_create_immortal_sword(targets[sword_index % targets.size()],
