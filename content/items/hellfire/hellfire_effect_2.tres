@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource( 1 )
-key = "yztato_bounce_dmg_multiplier"
-text_key = "EFFECT_YZTATO_BOUNCE_DMG_MULTIPLIER"
-value = 10
+key = "burning_cooldown_reduction"
+text_key = "effect_burning_cooldown_reduction"
+value = 15
 custom_key = ""
 storage_method = 0
 effect_sign = 3

@@ -43,6 +43,8 @@ var yztato_triggered_subeffects: int = Keys.generate_hash("yztato_triggered_sube
 var yztato_projectiles_on_hurt_hash: int = Keys.generate_hash("yztato_projectiles_on_hurt")
 var yztato_delayed_death_hash: int = Keys.generate_hash("yztato_delayed_death")
 var yztato_bounce_dmg_multiplier_hash: int = Keys.generate_hash("yztato_bounce_dmg_multiplier")
+var yztato_nextgen_aegis_hash: int = Keys.generate_hash("yztato_nextgen_aegis")
+var yztato_nextgen_aegis_config_hash: int = Keys.generate_hash("yztato_nextgen_aegis_config")
 
 # Challenges
 var chal_dark_forest_rule_hash: int = Keys.generate_hash("chal_dark_forest_rule")

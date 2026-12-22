@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/space_helmet_icon.png-1888de8168a57527f7559c9b20aa1cfa.stex"
+path="res://.import/nextgen_aegis_icon.webp-daa516be0d38ca3ff8dbb4289e9f833c.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/Yoko-YzTato/content/items/space_helmet/space_helmet_icon.png"
-dest_files=[ "res://.import/space_helmet_icon.png-1888de8168a57527f7559c9b20aa1cfa.stex" ]
+source_file="res://mods-unpacked/Yoko-YzTato/content/items/nextgen_aegis/nextgen_aegis_icon.webp"
+dest_files=[ "res://.import/nextgen_aegis_icon.webp-daa516be0d38ca3ff8dbb4289e9f833c.stex" ]
 
 [params]
 

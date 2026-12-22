@@ -1,6 +1,11 @@
 extends "res://entities/units/player/player.gd"
 
 const YZTATO_SWORD_COMBAT = preload("res://mods-unpacked/Yoko-YzTato/extensions/effects/sword_combat.gd")
+const YZTATO_AEGIS_CHARGE = preload("res://mods-unpacked/Yoko-YzTato/extensions/effects/aegis_charge.gd")
+
+var yztato_aegis = YZTATO_AEGIS_CHARGE.new()
+var _yztato_aegis_eligible: bool = false
+var _yztato_aegis_wave_in_progress: bool = false
 
 # ══════════════════════════════════════════ Variables ══════════════════════════════════════════ #
 var blood_rage_effects: Array = []
@@ -37,6 +42,8 @@ var _yztato_blood_rage_timeouts: Array = []
 func _ready() -> void:
     _yztato_blood_rage_ready()
     _yztato_chal_ready()
+    _yztato_aegis_configure(true)
+    _yztato_aegis_wave_in_progress = RunData.wave_in_progress
 
 func _process(delta: float) -> void:
     _yztato_delayed_death_process(delta)
@@ -44,6 +51,11 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
     _yztato_calculate_blade_storm_attack_speed(delta)
+    _yztato_aegis_charge(delta)
+
+func get_damage_value(dmg_value: int, from_player_index: int, armor_applied: bool = true, dodgeable: bool = true, is_crit: bool = false, hitbox: Hitbox = null, is_burning: bool = false) -> Unit.GetDamageValueResult:
+    var result = .get_damage_value(dmg_value, from_player_index, armor_applied, dodgeable, is_crit, hitbox, is_burning)
+    return _yztato_aegis_damage(result)
 
 func on_lifesteal_effect(value: int) -> void:
     var life_steal: int = RunData.get_player_effect(Utils.yztato_life_steal_hash, player_index)
@@ -54,7 +66,10 @@ func on_lifesteal_effect(value: int) -> void:
     .on_lifesteal_effect(value)
 
 func take_damage(value: int, args: TakeDamageArgs) -> Array:
+    var previous_eligible: bool = _yztato_aegis_eligible
+    _yztato_aegis_eligible = args.dodgeable and args.from != self and not args.is_burning and (args.from_player_index < 0 or args.from_player_index == RunData.DUMMY_PLAYER_INDEX)
     var result: Array =.take_damage(value, args)
+    _yztato_aegis_eligible = previous_eligible
     if result.size() < 2 or result[1] <= 0:
         return result
 
@@ -97,6 +112,52 @@ func on_consumable_picked_up(consumable_data: ConsumableData) -> void:
     _yztato_chal_on_consumable_picked_up()
 
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
+func _yztato_aegis_charge(delta: float) -> void:
+    var has_aegis: bool = RunData.get_player_effect_bool(Utils.yztato_nextgen_aegis_hash, player_index)
+    _yztato_aegis_configure(false)
+    if has_aegis != yztato_aegis.enabled:
+        yztato_aegis.reset(has_aegis)
+    if RunData.wave_in_progress and not _yztato_aegis_wave_in_progress:
+        yztato_aegis.reset(has_aegis)
+    _yztato_aegis_wave_in_progress = RunData.wave_in_progress
+    if RunData.wave_in_progress and not dead and not cleaning_up:
+        yztato_aegis.advance(delta)
+
+func _yztato_aegis_damage(result: Unit.GetDamageValueResult) -> Unit.GetDamageValueResult:
+    if result.value <= 0 or not yztato_aegis.enabled or not _yztato_aegis_eligible:
+        return result
+
+    var lethal_health: int = RunData.get_player_gold(player_index) if uses_materials_as_health() else current_stats.health
+    var lethal_override: bool = (
+        result.value >= lethal_health
+        or RunData.get_player_effect_bool(Keys.die_in_one_hit_hash, player_index)
+    )
+    if yztato_aegis.try_block(result.value, max_stats.health, _yztato_aegis_eligible, lethal_override):
+        result.value = 0
+        result.protected = true
+    return result
+
+func _yztato_aegis_configure(reset_charges: bool) -> void:
+    var configurations: Array = RunData.get_player_effect(Utils.yztato_nextgen_aegis_config_hash, player_index)
+    if configurations.empty():
+        yztato_aegis.configure(
+            RunData.get_player_effect_bool(Utils.yztato_nextgen_aegis_hash, player_index),
+            1,
+            10.0,
+            0.2,
+            reset_charges
+        )
+        return
+
+    var configuration: Array = configurations[configurations.size() - 1]
+    yztato_aegis.configure(
+        RunData.get_player_effect_bool(Utils.yztato_nextgen_aegis_hash, player_index),
+        int(configuration[0]),
+        float(configuration[1]),
+        float(configuration[2]),
+        reset_charges
+    )
+
 func _yztato_calculate_blade_storm_attack_speed(delta: float) -> void:
     if dead:
         return

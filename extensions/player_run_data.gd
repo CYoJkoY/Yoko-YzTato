@@ -63,6 +63,8 @@ static func init_effects() -> Dictionary:
             Utils.yztato_projectiles_on_hurt_hash: [],
             Utils.yztato_delayed_death_hash: 0,
             Utils.yztato_bounce_dmg_multiplier_hash: 0,
+            Utils.yztato_nextgen_aegis_hash: 0,
+            Utils.yztato_nextgen_aegis_config_hash: [],
 
         }
 

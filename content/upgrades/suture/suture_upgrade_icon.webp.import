@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/nextgen_aegis_icon.png-7aec8861040975cda4be891924b0ae05.stex"
+path="res://.import/suture_upgrade_icon.webp-0054dd3bc1a29b7a3fd8bb37078a4746.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/Yoko-YzTato/content/items/nextgen_aegis/nextgen_aegis_icon.png"
-dest_files=[ "res://.import/nextgen_aegis_icon.png-7aec8861040975cda4be891924b0ae05.stex" ]
+source_file="res://mods-unpacked/Yoko-YzTato/content/upgrades/suture/suture_upgrade_icon.webp"
+dest_files=[ "res://.import/suture_upgrade_icon.webp-0054dd3bc1a29b7a3fd8bb37078a4746.stex" ]
 
 [params]
 
