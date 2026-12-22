@@ -25,6 +25,10 @@ CLASS_YZTATO_LUCK,Luck,Chance,幸运,幸運,행운,幸運,Удача,Szczęście
 CLASS_YZTATO_UNCANNY_INSTRUMENT,Uncanny Instrument,Instrument sinistre,诡乐,不気味な楽器,기이한 악기,詭樂,Жуткий инструмент,Niesamowity instrument,Instrumento siniestro,Instrumento sinistro,Unheimliches Instrument,Tuhaf Enstrüman,Strumento inquietante
 ITEM_YZTATO_SMALLER_MAP,Map Reducer,Réducteur de carte,地图缩小术,地図縮小術,지도 축소술,地圖縮小術,Уменьшитель карты,Zmniejszacz mapy,Reductor de mapa,Redutor de mapa,Kartenverkleinerer,Harita Küçültücü,Riduttore di mappa
 ITEM_YZTATO_LARGER_MAP,Map Dilator,Dilatateur de carte,地图扩大术,地図拡大術,지도 확대술,地圖擴大術,Расширитель карты,Powiększacz mapy,Dilatador de mapa,Dilatador de mapa,Kartenvergrößerer,Harita Genişletici,Dilatatore di mappa
+ITEM_YZTATO_HELLFIRE,Hellfire,Feu infernal,地狱火,ヘルファイア,지옥불,地獄火,Адское пламя,Piekielny ogień,Fuego infernal,Fogo infernal,Höllenfeuer,Cehennem Ateşi,Fuoco infernale
+ITEM_YZTATO_MINI_PINWHELL,Mini Pinwheel,Mini moulinet,迷你风车,ミニ風車,미니 바람개비,迷你風車,Мини-вертушка,Miniwiatraczek,Molinillo pequeño,Cata-vento pequeno,Mini-Windrad,Mini Fırıldak,Mini girandola
+ITEM_YZTATO_NEXTGEN_AEGIS,Next-Gen Aegis,Égide nouvelle génération,次世代神盾,次世代イージス,차세대 아이기스,次世代神盾,Эгида нового поколения,Tarcza nowej generacji,Égida de nueva generación,Égide de nova geração,Aegis der nächsten Generation,Yeni Nesil Kalkan,Egide di nuova generazione
+ITEM_YZTATO_SPACE_HELMET,Space Helmet,Casque spatial,太空头盔,宇宙ヘルメット,우주 헬멧,太空頭盔,Космический шлем,Hełm kosmiczny,Casco espacial,Capacete espacial,Raumhelm,Uzay Kaskı,Casco spaziale
 ITEM_YZTATO_ICE_BAIT,Ice Bait,Appât de glace,冰冻诱饵,氷のエサ,얼음 미끼,冰凍誘餌,Ледяная приманка,Lodowa przynęta,Cebo de hielo,Isca de gelo,Eisköder,Buz Yemi,Esca di ghiaccio
 ITEM_YZTATO_ELEMENTAL_BAIT,Elemental Bait,Appât élémentaire,元素诱饵,元素のエサ,원소 미끼,元素誘餌,Стихийная приманка,Żywiołowa przynęta,Cebo elemental,Isca elemental,Elementarköder,Element Yemi,Esca elementale
 ITEM_YZTATO_ENGINEERING_BAIT,Engineering Bait,Appât d'ingénierie,工程诱饵,工学のエサ,공학 미끼,工程誘餌,Инженерная приманка,Inżynieryjna przynęta,Cebo de ingeniería,Isca de engenharia,Ingenieursköder,Mühendislik Yemi,Esca d'ingegneria

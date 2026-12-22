@@ -1,0 +1,38 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://items/global/effect.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/space_helmet/space_helmet_icon.png" type="Texture" id=3]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+key = "stat_max_hp"
+value = 4
+
+[sub_resource type="Resource" id=2]
+script = ExtResource( 2 )
+key = "stat_range"
+value = 25
+
+[sub_resource type="Resource" id=3]
+script = ExtResource( 2 )
+key = "pickup_range"
+text_key = "effect_pickup_range"
+value = 20
+
+[sub_resource type="Resource" id=4]
+script = ExtResource( 2 )
+key = "stat_attack_speed"
+value = -3
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_yztato_space_helmet"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 3 )
+name = "ITEM_YZTATO_SPACE_HELMET"
+tier = 1
+value = 55
+effects = [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ), SubResource( 4 ) ]
+tags = [ "stat_max_hp", "stat_range", "pickup_range" ]

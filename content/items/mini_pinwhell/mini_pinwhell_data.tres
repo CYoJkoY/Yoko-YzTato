@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://items/global/effect.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/mini_pinwhell/mini_pinwhell_icon.webp" type="Texture" id=3]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+key = "stat_attack_speed"
+value = 5
+
+[sub_resource type="Resource" id=2]
+script = ExtResource( 2 )
+key = "stat_speed"
+value = 2
+
+[sub_resource type="Resource" id=3]
+script = ExtResource( 2 )
+key = "stat_armor"
+value = -1
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_yztato_mini_pinwhell"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 3 )
+name = "ITEM_YZTATO_MINI_PINWHELL"
+tier = 0
+value = 35
+effects = [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ) ]
+tags = [ "stat_attack_speed", "stat_speed" ]
