@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/extensions/effects/nextgen_aegis/nextgen_aegis_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = "yztato_nextgen_aegis"
+text_key = "EFFECT_YZTATO_NEXTGEN_AEGIS"
+value = 5
+custom_key = "yztato_nextgen_aegis_config"
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+charge_seconds = 10.0
+low_damage_threshold = 0.2

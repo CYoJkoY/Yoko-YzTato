@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource( 1 )
-key = "item_yztato_destiny_dice"
-text_key = "EFFECT_YZTATO_EXTRA_UPGRADE"
-value = 10
-custom_key = "yztato_extra_upgrade"
-storage_method = 4
-effect_sign = 0
+key = "stat_yztato_suture"
+text_key = ""
+value = 4
+custom_key = ""
+storage_method = 0
+effect_sign = 3
 custom_args = [  ]

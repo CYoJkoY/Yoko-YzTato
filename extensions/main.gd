@@ -1,5 +1,7 @@
 extends "res://main.gd"
 
+const YZTATO_AEGIS_BAR = preload("res://mods-unpacked/Yoko-YzTato/extensions/ui/aegis_charge_bar.gd")
+
 # EFFECT : special_picked_up_change_stat
 var special_picked_up_count: Dictionary = {}
 
@@ -38,6 +40,16 @@ func spawn_consumables(unit: Unit) -> void:
 
 func _on_EntitySpawner_players_spawned(players: Array) -> void:
     ._on_EntitySpawner_players_spawned(players)
+    _yztato_create_aegis_bars(players)
+
+# ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
+func _yztato_create_aegis_bars(players: Array) -> void:
+    for player in players:
+        var bar := YZTATO_AEGIS_BAR.new()
+        bar.player = player
+        var container: Node = get_node("%%LifeContainerP%s" % str(player.player_index + 1))
+        container.add_child(bar)
+        player.connect("tree_exiting", bar, "queue_free")
 
 func _yztato_destory_weapons() -> void:
     for player_index in RunData.players_data.size():
@@ -94,7 +106,7 @@ func _yztato_spawn_monster_yarn_ball(unit: Unit) -> void:
         return
 
     var suture: float = _yztato_get_max_suture()
-    if suture <= 0.0:
+    if suture < 1.0:
         return
 
     if not Utils.get_chance_success(_yztato_get_yarn_ball_drop_chance(suture)):

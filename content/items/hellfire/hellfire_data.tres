@@ -1,25 +1,10 @@
-[gd_resource type="Resource" load_steps=7 format=2]
+[gd_resource type="Resource" load_steps=6 format=2]
 
 [ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
-[ext_resource path="res://items/global/effect.gd" type="Script" id=2]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/hellfire/hellfire_icon.webp" type="Texture" id=3]
-
-[sub_resource type="Resource" id=1]
-script = ExtResource( 2 )
-key = "stat_elemental_damage"
-value = 4
-
-[sub_resource type="Resource" id=2]
-script = ExtResource( 2 )
-key = "burning_spread"
-text_key = "effect_burning_spread"
-value = 1
-
-[sub_resource type="Resource" id=3]
-script = ExtResource( 2 )
-key = "burning_cooldown_reduction"
-text_key = "effect_burning_cooldown_reduction"
-value = 15
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/hellfire/hellfire_effect_0.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/hellfire/hellfire_effect_1.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/hellfire/hellfire_effect_2.tres" type="Resource" id=6]
 
 [resource]
 script = ExtResource( 1 )
@@ -30,6 +15,6 @@ icon = ExtResource( 3 )
 name = "ITEM_YZTATO_HELLFIRE"
 tier = 2
 value = 85
-effects = [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ) ]
+effects = [ ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ) ]
 max_nb = 1
 tags = [ "stat_elemental_damage" ]

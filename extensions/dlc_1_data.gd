@@ -47,6 +47,14 @@ var YZTATO_EFFECT_RULES: Dictionary = {
             },
             "custom_curse": "blood_rage"
         },
+        "yztato_nextgen_aegis": {
+            "before_curse": Sign.NEGATIVE,
+            "after_curse": Sign.POSITIVE,
+            "curse": {
+                "charge_seconds": {"step": 0.1, "min_num": 1.0},
+                "low_damage_threshold": {"is_negative": true, "step": 0.01, "min_num": 0.01, "max_num": 1.0}
+            }
+        },
         "yztato_leave_fire": {
             "curse": {
                 "duration": {"process_negative": false},

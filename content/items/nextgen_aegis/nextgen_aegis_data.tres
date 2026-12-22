@@ -1,34 +1,19 @@
-[gd_resource type="Resource" load_steps=7 format=2]
+[gd_resource type="Resource" load_steps=5 format=2]
 
 [ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
-[ext_resource path="res://items/global/effect.gd" type="Script" id=2]
-[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/nextgen_aegis/nextgen_aegis_icon.png" type="Texture" id=3]
-
-[sub_resource type="Resource" id=1]
-script = ExtResource( 2 )
-key = "stat_armor"
-value = 6
-
-[sub_resource type="Resource" id=2]
-script = ExtResource( 2 )
-key = "hit_protection"
-text_key = "effect_hit_protection"
-value = 1
-
-[sub_resource type="Resource" id=3]
-script = ExtResource( 2 )
-key = "stat_speed"
-value = -5
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/nextgen_aegis/nextgen_aegis_icon.webp" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/nextgen_aegis/nextgen_aegis_effect_0.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/items/nextgen_aegis/nextgen_aegis_effect_1.tres" type="Resource" id=4]
 
 [resource]
 script = ExtResource( 1 )
 my_id = "item_yztato_nextgen_aegis"
 unlocked_by_default = true
 can_be_looted = true
-icon = ExtResource( 3 )
+icon = ExtResource( 2 )
 name = "ITEM_YZTATO_NEXTGEN_AEGIS"
 tier = 3
 value = 120
-effects = [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ) ]
+effects = [ ExtResource( 3 ), ExtResource( 4 ) ]
 max_nb = 1
 tags = [ "stat_armor" ]
