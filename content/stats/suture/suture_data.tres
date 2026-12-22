@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource( 1 )
 stat_name = "stat_yztato_suture"
-icon = ExtResource( 2 )
-small_icon = ExtResource( 3 )
+icon = ExtResource( 3 )
+small_icon = ExtResource( 2 )
 is_primary_stat = true
 is_dlc_stat = true
 color_override = Color( 0.705882, 0.584314, 0.882353, 1 )
