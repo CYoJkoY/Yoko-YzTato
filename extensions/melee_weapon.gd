@@ -268,14 +268,23 @@ func _yztato_summon_immortal_swords() -> void:
     targets.clear()
 
 func _yztato_select_target() -> Node:
-    if is_instance_valid(_yztato_locked_target) and _targets_in_range.has(_yztato_locked_target):
+    if _yztato_is_valid_flying_sword_target(_yztato_locked_target) and _targets_in_range.has(_yztato_locked_target):
         return _yztato_locked_target
 
-    if not _targets_in_range.empty():
-        return Utils.get_nearest_no_max_no_dist(_targets_in_range, _parent.global_position, 100)
+    var valid_targets: Array = []
+    for candidate in _targets_in_range:
+        if _yztato_is_valid_flying_sword_target(candidate):
+            valid_targets.append(candidate)
 
-    _yztato_locked_target = null
-    return null
+    _yztato_locked_target = Utils.get_nearest_no_max_no_dist(
+        valid_targets,
+        _parent.global_position,
+        0
+    ) if not valid_targets.empty() else null
+    return _yztato_locked_target
+
+func _yztato_is_valid_flying_sword_target(target: Node) -> bool:
+    return is_instance_valid(target) and target is Unit and not target._pending_die
 
 func _yztato_get_immortal_sword_stats() -> RangedWeaponStats:
     if _yztato_immortal_sword_stats == null:
@@ -379,10 +388,6 @@ func _yztato_adjust_blade_storm_collision(collision: CollisionShape2D) -> void:
 func _yztato_connect_melee_signals(effect_type: String) -> void:
     var node_range: Area2D = $Range
     node_range.collision_mask |= Utils.ENEMY_PROJECTILES_BIT
-    if not node_range.is_connected("area_entered", self, "_yztato_on_Range_area_entered"):
-        node_range.connect("area_entered", self, "_yztato_on_Range_area_entered")
-    if not node_range.is_connected("area_exited", self, "_yztato_on_Range_area_exited"):
-        node_range.connect("area_exited", self, "_yztato_on_Range_area_exited")
 
     var node_hit_box: Hitbox = $Sprite/Hitbox
     node_hit_box.monitoring = true
@@ -415,14 +420,6 @@ func _yztato_connect_melee_signals(effect_type: String) -> void:
                 )
 
 # ══════════════════════════════════════════ Signals ══════════════════════════════════════════ #
-func _yztato_on_Range_area_entered(area: Area2D) -> void:
-    if area.get_parent() is EnemyProjectile:
-        _targets_in_range.append(area)
-
-func _yztato_on_Range_area_exited(area: Area2D) -> void:
-    if area.get_parent() is EnemyProjectile:
-        _targets_in_range.erase(area)
-
 func _yztato_on_Hitbox_area_entered_erase(area: Area2D) -> void:
     if area.get_parent() is EnemyProjectile:
         area.hit_something(self, 0)

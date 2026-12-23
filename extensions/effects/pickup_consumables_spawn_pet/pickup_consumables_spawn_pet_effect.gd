@@ -28,7 +28,7 @@ func unapply(player_index: int) -> void:
     return
 
 func on_consumable_picked_up(_consumable: Node, player_index: int) -> void:
-    if _consumable == null or _consumable.consumable_data == null:
+    if not is_instance_valid(_consumable) or _consumable.consumable_data == null:
         return
     if not _matches_trigger(_consumable):
         return
@@ -37,7 +37,7 @@ func on_consumable_picked_up(_consumable: Node, player_index: int) -> void:
     if Utils.get_stat(_stat_hash, player_index) < consume_amount:
         return
     var enemies: Array = _get_alive_enemies() if build_from_enemies else []
-    if build_from_enemies and enemies.size() < 3:
+    if build_from_enemies and enemies.empty():
         return
     var pet = spawn_pet(player_index)
     if pet == null:

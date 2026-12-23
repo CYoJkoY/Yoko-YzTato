@@ -27,6 +27,7 @@ func on_consumable_picked_up(consumable: Node, player_index: int) -> void:
         return
 
     .on_consumable_picked_up(consumable, player_index)
+    RunData.yztato_update_stat_subeffects(player_index)
     _yztato_dispatch_consumable_pickup_effects(consumable, player_index)
     _yztato_special_picked_up_change_stat(consumable, player_index)
 
