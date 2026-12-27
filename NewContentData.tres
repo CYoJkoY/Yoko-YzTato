@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=150 format=2]
+[gd_resource type="Resource" load_steps=151 format=2]
 
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/translations/YzTato.fr.translation" type="Translation" id=1]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/translations/YzTato.tr.translation" type="Translation" id=2]
@@ -40,6 +40,7 @@
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/weapons/ranged/chisefengbao/2/chisefengbao_2_data.tres" type="Resource" id=38]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/entities/enemies/001_blind_necromancer/blind_necromancer_item.tres" type="Resource" id=39]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/maps/bg_nether.tres" type="Resource" id=40]
+[ext_resource path="res://mods-unpacked/Yoko-YzTato/content/maps/bg_abyssal.tres" type="Resource" id=155]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/weapons/melee/legend_bat/2/legend_bat_2_data.tres" type="Resource" id=41]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/characters/chi_sword_wielder/chi_sword_wielder_data.tres" type="Resource" id=42]
 [ext_resource path="res://mods-unpacked/Yoko-YzTato/content/sets/luck/luck_set_data.tres" type="Resource" id=43]
@@ -158,7 +159,7 @@ content_logo = ExtResource( 145 )
 my_id = ""
 groups_in_all_zones = [  ]
 music_tracks = [  ]
-backgrounds = [ ExtResource( 40 ) ]
+backgrounds = [ ExtResource( 40 ), ExtResource( 155 ) ]
 characters = [ ExtResource( 36 ), ExtResource( 28 ), ExtResource( 89 ), ExtResource( 88 ), ExtResource( 92 ), ExtResource( 63 ), ExtResource( 29 ), ExtResource( 30 ), ExtResource( 42 ), ExtResource( 69 ), ExtResource( 18 ) ]
 entities = [ ExtResource( 39 ), ExtResource( 31 ) ]
 elites = [  ]
